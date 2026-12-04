@@ -29,6 +29,8 @@ website:
         text: Research
       - href: people/index.qmd
         text: Team
+      - href: join/index.qmd
+        text: Join us
       - href: publications/index.qmd
         text: Publications
       - href: teaching/index.qmd

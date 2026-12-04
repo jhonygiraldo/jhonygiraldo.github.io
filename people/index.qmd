@@ -10,11 +10,4 @@ Our work spans geometric deep learning, graph signal processing, computer vision
 
 ## Join the group
 
-Potential applicants should consult the current openings before writing. When contacting me, please include a short research statement, a CV, and a clear explanation of the connection between your background and the proposed topic.
-
-```{=html}
-<div class="button-row">
-  <a class="button-link primary" href="/assets/pdf/Postdoc-Position-Geometric-Deep-Learning.pdf">Postdoctoral position: geometric deep learning</a>
-  <a class="button-link secondary" href="mailto:jhony.giraldo@telecom-paris.fr">Contact</a>
-</div>
-```
+Open positions and application guidelines are on the [Join us](/join/index.qmd) page.

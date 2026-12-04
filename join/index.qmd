@@ -1,0 +1,37 @@
+---
+title: "Join us"
+description: "Open positions in geometric deep learning and graph machine learning at Télécom Paris, Institut Polytechnique de Paris."
+toc: false
+---
+
+Our group at Télécom Paris (LTCI, Multimedia team) develops robust, scalable, and theoretically grounded learning and signal processing models for graphs and higher-order structures. We are located in the Paris-Saclay research cluster, about 45 minutes by train from central Paris.
+
+## Open positions
+
+### Postdoctoral researcher in geometric deep learning
+
+**ANR JCJC project DeSNAP · 1 year, renewable · Starting as soon as possible**
+
+The position is part of a research program on why and when geometric inductive biases improve learning, and on higher-order models with theoretical guarantees. The postdoc will contribute to some of the following directions:
+
+- Scalable formulations of geometric and topological deep learning models.
+- Generative models for graphs and higher-order structures.
+- Spatiotemporal models.
+- Stability, expressivity, and generalization of geometric and topological deep learning models.
+- Understanding and mitigating over-smoothing and over-squashing.
+- Applications of geometric deep learning.
+
+**Profile.** A PhD (completed or nearly completed) in applied mathematics, computer science, electrical and computer engineering, or a related field; strong knowledge of machine learning and interest in theory; experience with graph neural networks, higher-order models, or graph signal processing; strong Python and PyTorch skills; and a strong publication record.
+
+**How to apply.** Send a full CV, a brief research statement (1–2 pages), and the names and contact information of 2–3 referees, in a single PDF in English, to [jhony.giraldo@telecom-paris.fr](mailto:jhony.giraldo@telecom-paris.fr). Applications are reviewed on a rolling basis until the position is filled.
+
+```{=html}
+<div class="button-row">
+  <a class="button-link primary" href="/assets/pdf/Postdoc-Position-Geometric-Deep-Learning.pdf">Full position description (PDF)</a>
+  <a class="button-link secondary" href="mailto:jhony.giraldo@telecom-paris.fr?subject=Postdoc%20application%3A%20geometric%20deep%20learning">Apply by email</a>
+</div>
+```
+
+## Spontaneous applications
+
+If no current opening matches your profile, you may still write to me. Please include a short research statement, a CV, and a clear explanation of the connection between your background and the proposed topic.
