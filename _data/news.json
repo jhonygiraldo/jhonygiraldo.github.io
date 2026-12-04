@@ -1,14 +1,20 @@
 [
   {
+    "date": "2026-12-04",
+    "title": "Open postdoctoral position in geometric deep learning",
+    "body": "We are recruiting a postdoctoral researcher in geometric and topological deep learning, funded by the ANR JCJC project DeSNAP. The one-year renewable position starts as soon as possible; applications are reviewed on a rolling basis until the position is filled.",
+    "url": "/assets/pdf/Postdoc-Position-Geometric-Deep-Learning.pdf"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "WiGNeXt accepted in Image and Vision Computing",
+    "body": "Our paper “WiGNeXt: Windowed Vision Graph Neural Network with eXtended Locality” was accepted in Image and Vision Computing.",
+    "publication_key": "spadaro2026wignext"
+  },
+  {
     "date": "2026-11-07",
     "title": "Area Chair for ICML 2027",
     "body": "I will serve as an Area Chair for the International Conference on Machine Learning (ICML) 2027."
-  },
-  {
-    "date": "2026-10-15",
-    "title": "Open PhD position: graph summarization (SIGMA)",
-    "body": "We are recruiting a PhD student for the Hi! PARIS project SIGMA, “Signal-aware Graph Summarization with GNN Guarantees”, co-supervised with Aref Einizade and Philippe Ciblat at Télécom Paris and Télécom SudParis. The three-year position starts in spring 2027; applications are reviewed on a rolling basis.",
-    "url": "/assets/pdf/PhD-Position-SIGMA-Graph-Summarization.pdf"
   },
   {
     "date": "2026-10-01",

@@ -4,6 +4,15 @@
 <div class="team-grid">
 <article class="person-card">
   <div class="person-body">
+    <h3><a href="https://emamule.github.io/">Emanuele Mule</a></h3>
+    <p class="person-role">PhD student</p>
+    <p>Geometric deep learning</p>
+    <p class="person-links">Télécom Paris</p>
+    <p class="person-dates">Jan 2027–present</p>
+  </div>
+</article>
+<article class="person-card">
+  <div class="person-body">
     <h3>Antoine Vialle</h3>
     <p class="person-role">PhD student</p>
     <p>Geometric deep learning</p>
@@ -27,15 +36,6 @@
     <p>Hypergraph generation</p>
     <p class="person-links">Télécom Paris</p>
     <p class="person-dates">May 2024–present</p>
-  </div>
-</article>
-<article class="person-card">
-  <div class="person-body">
-    <h3><a href="https://emamule.github.io/">Emanuele Mule</a></h3>
-    <p class="person-role">Research engineer</p>
-    <p>Geometric deep learning</p>
-    <p class="person-links">Télécom Paris</p>
-    <p class="person-dates">Sep 2026–present</p>
   </div>
 </article>
 </div>
@@ -98,4 +98,4 @@
 
 ## Master’s students
 
-Nada Hammad (2026), Bérénice Nghiem (2025–2026), Carolina Brandao (2025–2026), Nader Sadek (2025), Lucas Li (2025), Shifeng Xie (2024–2026), Julian Santamaria (2024–2025), Mouhamadou Thiaw (2024–2025), Amadou Sangare (2023–2024), Ayoub Benabbou (2023–2024).
+Daniele Famà (2026–2027), Nada Hammad (2026), Bérénice Nghiem (2025–2026), Carolina Brandao (2025–2026), Nader Sadek (2025), Lucas Li (2025), Shifeng Xie (2024–2026), Julian Santamaria (2024–2025), Mouhamadou Thiaw (2024–2025), Amadou Sangare (2023–2024), Ayoub Benabbou (2023–2024).

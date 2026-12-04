@@ -1,7 +1,7 @@
 ```{=html}
 <div class="publication-tools">
   <label><span class="visually-hidden">Search publications</span><input class="publication-search" type="search" placeholder="Search by title, author, venue, or year" data-publication-search></label>
-  <div class="publication-count" data-publication-count>57 publications</div>
+  <div class="publication-count" data-publication-count>58 publications</div>
 </div>
 <h2 class="publication-year" data-publication-year="2026">2026</h2>
 <article id="vialle2026sparse" class="publication-item" data-publication-item data-year="2026">
@@ -37,6 +37,15 @@
     <div class="publication-title">Generalization Bounds for Spectral GNNs via Fourier Domain Analysis</div>
     <div class="publication-authors">Vahan A. Martirosyan, Daniele Malitesta, Hugues Talbot, <strong>Jhony H. Giraldo</strong>, and Fragkiskos D. Malliaros</div>
     <div class="publication-meta">International Conference on Artificial Intelligence and Statistics · 2026</div>
+
+  </div>
+</article>
+<article id="spadaro2026wignext" class="publication-item" data-publication-item data-year="2026">
+  <div class="publication-venue">IVC</div>
+  <div>
+    <div class="publication-title">WiGNeXt: Windowed Vision Graph Neural Network with eXtended Locality</div>
+    <div class="publication-authors">Gabriele Spadaro, Kian Bakhtari, Aref Einizade, Marco Grangetto, Attilio Fiandrotti, Enzo Tartaglione, and <strong>Jhony H. Giraldo</strong></div>
+    <div class="publication-meta">Image and Vision Computing · 2026</div>
 
   </div>
 </article>
