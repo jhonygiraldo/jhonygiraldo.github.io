@@ -12,10 +12,11 @@
 <section class="spotlight">
   <div class="eyebrow">Web lecture notes</div>
   <h3>Deep Learning for Computer Vision</h3>
-  <p><strong>Lecture 1 · From pixels to structured scene understanding.</strong> Computer-vision recap; CNN and Vision Transformer backbones; object detection from R-CNN to Faster R-CNN, one-stage detectors, and DETR; semantic and instance segmentation; pose estimation with Keypoint R-CNN; multi-object tracking.</p>
+  <p><strong>Lecture 4 · Deep learning for 3D.</strong> 3D data representations and acquisition; point-cloud preprocessing and farthest point sampling; PointNet; graph neural networks and DeepGCNs; transformers for point clouds.</p>
   <div class="button-row">
-    <a class="button-link primary" href="/teaching/deep-learning-for-computer-vision/lecture-01.qmd">Read Lecture 1</a>
+    <a class="button-link primary" href="/teaching/deep-learning-for-computer-vision/lecture-04.qmd">Read Lecture 4</a>
     <a class="button-link secondary" href="/teaching/deep-learning-for-computer-vision/index.qmd">Open the course</a>
   </div>
+  <p class="spotlight-also">Also online: <a href="/teaching/deep-learning-for-computer-vision/lecture-01.qmd">Lecture 1 · From pixels to structured scene understanding</a>.</p>
 </section>
 ```

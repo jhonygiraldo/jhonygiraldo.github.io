@@ -117,7 +117,9 @@
         "kind": "lecture",
         "lecturer": "Jhony H. Giraldo",
         "title": "Deep learning for 3D",
-        "topics": "Deep learning on meshes and point clouds."
+        "topics": "3D data representations and acquisition; point-cloud preprocessing and farthest point sampling; PointNet; graph neural networks and DeepGCNs; transformers for point clouds.",
+        "note": "teaching/deep-learning-for-computer-vision/lecture-04.qmd",
+        "slides": "DL4CV-Lecture-04-Deep-Learning-on-Point-Clouds.pdf"
       }
     ]
   }

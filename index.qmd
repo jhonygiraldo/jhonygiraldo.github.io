@@ -45,6 +45,6 @@ The teaching area is designed as a course library: web-based lecture notes, refe
 ```{=html}
 <div class="email-note" role="note" aria-label="A note about email">
   <strong>A note about email</strong>
-  I receive more messages than I can reliably answer. I am sorry if I am unable to reply or if my response is delayed. For course-specific questions, please use [name-of-the-course] at the beginning of the subject line.
+  I receive more messages than I can reliably answer. I am sorry if I am unable to reply or if my response is delayed. With LLMs and agents, it has become very easy to write long, detailed emails, but it has become much harder for me to read and answer them all. If you are a student writing to me, please keep your message short and to the point: a concise email has a much better chance of getting an answer. For course-specific questions, please use [name-of-the-course] at the beginning of the subject line.
 </div>
 ```

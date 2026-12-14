@@ -28,13 +28,16 @@
     <p>Generative foundation models and language models.</p>
   </div>
 </li>
-<li class="lecture-item">
+<li class="lecture-item is-published">
   <div class="lecture-index">04</div>
   <div class="lecture-body">
     <h3>Deep learning for 3D</h3>
     <p class="lecture-session">Jhony H. Giraldo</p>
-    <p>Deep learning on meshes and point clouds.</p>
-    <p class="lecture-status">Web note in preparation.</p>
+    <p>3D data representations and acquisition; point-cloud preprocessing and farthest point sampling; PointNet; graph neural networks and DeepGCNs; transformers for point clouds.</p>
+    <div class="button-row">
+    <a class="button-link primary" href="/teaching/deep-learning-for-computer-vision/lecture-04.qmd">Read the web note</a>
+    <a class="button-link secondary" href="/assets/pdf/DL4CV-Lecture-04-Deep-Learning-on-Point-Clouds.pdf">Original slides (PDF)</a>
+    </div>
   </div>
 </li>
 </ol>
