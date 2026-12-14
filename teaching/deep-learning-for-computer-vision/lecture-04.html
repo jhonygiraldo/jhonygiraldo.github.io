@@ -418,8 +418,8 @@ window.Quarto = {
     <a class="button-link secondary" href="../../teaching/deep-learning-for-computer-vision/index.html">Back to the course</a>
   </div>
 </header>
-<p>Lecture 1 built vision systems on images: pixels on a regular grid, processed by convolutions and attention. Much of the world, however, is measured in three dimensions. A Lidar on a car, a scanner in a museum, or two cameras looking at the same scene return <strong>3D points</strong>, not pixels. These points have no grid, no fixed order, and often no fixed number.</p>
-<p>This note covers how 3D data is represented and acquired, how a raw <strong>point cloud</strong> is prepared for learning, and three families of deep models that process it directly: <strong>PointNet</strong>, which treats the cloud as a set; <strong>graph neural networks</strong>, which connect each point to its neighbours; and <strong>transformers</strong>, which let every point attend to every other point. One idea organizes the lecture: <em>a model for point clouds must not depend on the order in which the points are listed.</em></p>
+<p>Lecture 1 built vision systems on images: pixels on a regular grid, processed by convolutions and attention. Much of the world, however, is measured in three dimensions. A Lidar on a car, a scanner in a museum, or two cameras looking at the same scene return 3D points, not pixels. These points have no grid, no fixed order, and often no fixed number.</p>
+<p>This note covers how 3D data is represented and acquired, how a raw point cloud is prepared for learning, and three families of deep models that process it directly: PointNet, which treats the cloud as a set; graph neural networks, which connect each point to its neighbours; and transformers, which let every point attend to every other point. One idea organizes the lecture: <em>a model for point clouds must not depend on the order in which the points are listed.</em></p>
 <section id="learning-objectives" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
 <p>After studying this note, you should be able to:</p>
@@ -475,14 +475,14 @@ Figure&nbsp;2: Standard deep learning for vision relies on a regular grid: every
 </div>
 <p>Image deep learning rests on two things: a lot of labelled (or unlabelled) data, and networks — CNNs and transformers — that exploit the regular structure of the pixel grid. Geometric 3D data typically breaks both:</p>
 <ol type="1">
-<li>it is <strong>limited</strong>: thousands of shapes rather than billions of images;</li>
-<li>it is <strong>poorly labelled</strong> and corrupted with noise;</li>
-<li>it comes in <strong>many representations</strong>, none of which is a regular grid in general.</li>
+<li>it is limited: thousands of shapes rather than billions of images;</li>
+<li>it is poorly labelled and corrupted with noise;</li>
+<li>it comes in many representations, none of which is a regular grid in general.</li>
 </ol>
 <p>This lecture focuses on point clouds because they are one of the simplest and most cost-effective ways to capture spatial data. The other representations also have merit and are important in their own right.</p>
 <div class="checkpoint">
 <p><strong>A two-finger experiment</strong></p>
-<p>Point your two index fingers at each other with your arms apart, then bring them together until they touch: easy. Now close one eye and try again. With one eye, the fingers often miss each other. Depth is hard to judge from a single image: <strong>at least two different views of the same object are needed to capture 3D information.</strong> This is the principle behind stereo acquisition in <a href="#sec-stereo" class="quarto-xref">Section&nbsp;4.3</a>.</p>
+<p>Point your two index fingers at each other with your arms apart, then bring them together until they touch: easy. Now close one eye and try again. With one eye, the fingers often miss each other. Depth is hard to judge from a single image: at least two different views of the same object are needed to capture 3D information. This is the principle behind stereo acquisition in <a href="#sec-stereo" class="quarto-xref">Section&nbsp;4.3</a>.</p>
 </div>
 </section>
 </section>
@@ -514,11 +514,11 @@ Figure&nbsp;4: Multi-view CNN: the 3D model is rendered from several virtual cam
 </figure>
 </div>
 </div>
-<p>A multi-view representation renders the object as several 2D images and reuses 2D CNNs <span class="citation" data-cites="su2015multi">(<a href="#ref-su2015multi" role="doc-biblioref">Su et al. 2015</a>)</span>. Its benefit is direct access to mature image models. Its drawback is an <strong>expensive setup</strong>: it applies well to synthetic data, where virtual cameras are free, but real objects must be photographed from many calibrated viewpoints.</p>
+<p>A multi-view representation renders the object as several 2D images and reuses 2D CNNs <span class="citation" data-cites="su2015multi">(<a href="#ref-su2015multi" role="doc-biblioref">Su et al. 2015</a>)</span>. Its benefit is direct access to mature image models. Its drawback is an expensive setup: it applies well to synthetic data, where virtual cameras are free, but real objects must be photographed from many calibrated viewpoints.</p>
 </section>
 <section id="depth-maps" class="level3" data-number="3.2">
 <h3 data-number="3.2" class="anchored" data-anchor-id="depth-maps"><span class="header-section-number">3.2</span> Depth maps</h3>
-<p>A depth map stores, for each pixel, the distance from the camera to the surface. It is usually combined with colour, giving <strong>RGB-D</strong> images, and it fits naturally into CNNs because it is still a grid. Two drawbacks: real depth maps are usually <strong>very noisy</strong>, and one depth map only sees one side of the object, so <strong>several acquisitions</strong> are needed for a complete 3D view.</p>
+<p>A depth map stores, for each pixel, the distance from the camera to the surface. It is usually combined with colour, giving RGB-D images, and it fits naturally into CNNs because it is still a grid. Two drawbacks: real depth maps are usually very noisy, and one depth map only sees one side of the object, so several acquisitions are needed for a complete 3D view.</p>
 <div class="figure-panel">
 <div id="fig-stereo-depth" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A left and right road image entering two 2D CNNs with shared weights, a cost volume along the disparity axis, a 3D CNN, and a depth map where bright means close">
 <figure class="quarto-float quarto-float-fig figure">
@@ -551,11 +551,11 @@ Figure&nbsp;6: The same bunny as a point cloud and as voxels: each voxel is one 
 </figure>
 </div>
 </div>
-<p>A <strong>voxel</strong> is a value on a regular grid in 3D space, the 3D analogue of a pixel. Voxels do not usually store their position explicitly: it is inferred from their place in the grid relative to other voxels. Because the grid is regular, <strong>3D convolutions</strong> (3D CNNs) apply directly. The drawback is cost: a grid with <span class="math inline">\(r\)</span> cells per side has <span class="math inline">\(r^3\)</span> voxels, so doubling the resolution multiplies memory and computation by eight. At <span class="math inline">\(r=256\)</span> there are already <span class="math inline">\(256^3\approx1.7\times10^{7}\)</span> voxels, most of them empty.</p>
+<p>A voxel is a value on a regular grid in 3D space, the 3D analogue of a pixel. Voxels do not usually store their position explicitly: it is inferred from their place in the grid relative to other voxels. Because the grid is regular, 3D convolutions (3D CNNs) apply directly. The drawback is cost: a grid with <span class="math inline">\(r\)</span> cells per side has <span class="math inline">\(r^3\)</span> voxels, so doubling the resolution multiplies memory and computation by eight. At <span class="math inline">\(r=256\)</span> there are already <span class="math inline">\(256^3\approx1.7\times10^{7}\)</span> voxels, most of them empty.</p>
 </section>
 <section id="point-clouds" class="level3" data-number="3.4">
 <h3 data-number="3.4" class="anchored" data-anchor-id="point-clouds"><span class="header-section-number">3.4</span> Point clouds</h3>
-<p>A <strong>point cloud</strong> is a set of points, each given by its 3D coordinates <span class="math inline">\([x,y,z]\)</span>, possibly with extra information such as a colour or a surface normal. Point clouds describe single objects or whole scenes. Unlike the other representations, <strong>point clouds are unordered</strong>: listing the same points in another order describes the same shape.</p>
+<p>A point cloud is a set of points, each given by its 3D coordinates <span class="math inline">\([x,y,z]\)</span>, possibly with extra information such as a colour or a surface normal. Point clouds describe single objects or whole scenes. Unlike the other representations, point clouds are unordered: listing the same points in another order describes the same shape.</p>
 </section>
 <section id="key-challenges-in-processing-point-clouds" class="level3" data-number="3.5">
 <h3 data-number="3.5" class="anchored" data-anchor-id="key-challenges-in-processing-point-clouds"><span class="header-section-number">3.5</span> Key challenges in processing point clouds</h3>
@@ -572,17 +572,17 @@ Figure&nbsp;7: A large outdoor point cloud of a village: millions of points, wit
 </div>
 </div>
 <ul>
-<li><strong>Large scale:</strong> a scene can contain <span class="math inline">\(10^8\)</span> points.</li>
-<li><strong>No regular grid:</strong> there is no fixed neighbourhood to slide a kernel over.</li>
-<li><strong>Permutation invariance:</strong> the output must not depend on the order of the points.</li>
-<li><strong>Sparsity</strong> and <strong>variable density:</strong> points are dense near the sensor and sparse far away.</li>
-<li><strong>Acquisition artifacts</strong> and <strong>occlusions:</strong> noise, outliers, and missing parts behind other objects.</li>
+<li>Large scale: a scene can contain <span class="math inline">\(10^8\)</span> points.</li>
+<li>No regular grid: there is no fixed neighbourhood to slide a kernel over.</li>
+<li>Permutation invariance: the output must not depend on the order of the points.</li>
+<li>Sparsity and variable density: points are dense near the sensor and sparse far away.</li>
+<li>Acquisition artifacts and occlusions: noise, outliers, and missing parts behind other objects.</li>
 </ul>
 </section>
 </section>
 <section id="d-data-acquisition" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="d-data-acquisition"><span class="header-section-number">4</span> 3D data acquisition</h2>
-<p>There is no standard method to capture 3D data, just as there is no standard representation. Most 3D acquisition methods combine an emitter (a laser or another type of radiation), receptors such as cameras, and a processing unit. 3D scanners are usually much more expensive than regular cameras; possibly the cheapest way to capture 3D information is <strong>stereophotogrammetry</strong> with two cameras. Other devices, such as <strong>event cameras</strong>, also produce point clouds.</p>
+<p>There is no standard method to capture 3D data, just as there is no standard representation. Most 3D acquisition methods combine an emitter (a laser or another type of radiation), receptors such as cameras, and a processing unit. 3D scanners are usually much more expensive than regular cameras; possibly the cheapest way to capture 3D information is stereophotogrammetry with two cameras. Other devices, such as event cameras, also produce point clouds.</p>
 <section id="lidar" class="level3" data-number="4.1">
 <h3 data-number="4.1" class="anchored" data-anchor-id="lidar"><span class="header-section-number">4.1</span> Lidar</h3>
 <div class="figure-panel">
@@ -597,7 +597,7 @@ Figure&nbsp;8: Lidar point clouds in two of its applications: airborne mapping o
 </figure>
 </div>
 </div>
-<p>A <strong>Lidar</strong> (“light detection and ranging” or “laser imaging, detection, and ranging”) determines distances by targeting objects with a laser. It uses ultraviolet, visible, or near-infrared light, and it can measure a wide range of materials: non-metallic objects, rocks, rain, chemical compounds, aerosols, clouds, and even single molecules. A Lidar emits laser pulses and measures the time the light takes to travel to an object and back:</p>
+<p>A Lidar (“light detection and ranging” or “laser imaging, detection, and ranging”) determines distances by targeting objects with a laser. It uses ultraviolet, visible, or near-infrared light, and it can measure a wide range of materials: non-metallic objects, rocks, rain, chemical compounds, aerosols, clouds, and even single molecules. A Lidar emits laser pulses and measures the time the light takes to travel to an object and back:</p>
 <p><span id="eq-lidar"><span class="math display">\[
 r=\frac{c\,\Delta t}{2},
 \tag{2}\]</span></span></p>
@@ -620,9 +620,9 @@ Figure&nbsp;9: A structured-light scanner: a projector casts a known stripe patt
 </div>
 <p>Structured-light scanning works in three steps:</p>
 <ol type="1">
-<li>a <strong>known pattern</strong> is projected onto the object’s surface;</li>
-<li>one or more cameras observe the <strong>deformed pattern</strong> on the object;</li>
-<li>the deformation is analysed to compute the <strong>3D coordinates</strong> of the surface.</li>
+<li>a known pattern is projected onto the object’s surface;</li>
+<li>one or more cameras observe the deformed pattern on the object;</li>
+<li>the deformation is analysed to compute the 3D coordinates of the surface.</li>
 </ol>
 </section>
 <section id="sec-stereo" class="level3" data-number="4.3">
@@ -639,7 +639,7 @@ Figure&nbsp;10: Stereophotogrammetry: two calibrated cameras observe the same po
 </figure>
 </div>
 </div>
-<p>Stereophotogrammetry derives accurate 3D measurements from <strong>overlapping images</strong>. It relies on the stereoscopic principle behind binocular vision — the two-finger experiment above: the same point appears at slightly different positions in two views, and this disparity gives its depth through <a href="#eq-stereo-depth" class="quarto-xref">Equation&nbsp;1</a>.</p>
+<p>Stereophotogrammetry derives accurate 3D measurements from overlapping images. It relies on the stereoscopic principle behind binocular vision — the two-finger experiment above: the same point appears at slightly different positions in two views, and this disparity gives its depth through <a href="#eq-stereo-depth" class="quarto-xref">Equation&nbsp;1</a>.</p>
 </section>
 <section id="event-cameras" class="level3" data-number="4.4">
 <h3 data-number="4.4" class="anchored" data-anchor-id="event-cameras"><span class="header-section-number">4.4</span> Event cameras</h3>
@@ -655,7 +655,7 @@ Figure&nbsp;11: A standard camera outputs full frames at fixed times; an event c
 </figure>
 </div>
 </div>
-<p>The methods above output point clouds. The algorithms in this lecture can also be applied to <strong>event cameras</strong>, which produce point clouds but not 3D geometry. Event cameras work on a fundamentally different principle from frame-based cameras <span class="citation" data-cites="gallego2022event">(<a href="#ref-gallego2022event" role="doc-biblioref">Gallego et al. 2022</a>)</span>: each pixel operates independently and reports an <strong>event</strong> only when its brightness changes. A common model writes an event as</p>
+<p>The methods above output point clouds. The algorithms in this lecture can also be applied to event cameras, which produce point clouds but not 3D geometry. Event cameras work on a fundamentally different principle from frame-based cameras <span class="citation" data-cites="gallego2022event">(<a href="#ref-gallego2022event" role="doc-biblioref">Gallego et al. 2022</a>)</span>: each pixel operates independently and reports an event only when its brightness changes. A common model writes an event as</p>
 <p><span class="math display">\[
 e_k=(x_k,\,y_k,\,t_k,\,p_k),
 \]</span></p>
@@ -672,7 +672,7 @@ Figure&nbsp;12: Events in <span class="math inline">\((x,y,t)\)</span>: a moving
 </figure>
 </div>
 </div>
-<p>Event cameras are ideal for <strong>fast and dynamic scenes</strong> such as autonomous driving. They have minimal delay between a change and its capture, which matters for real-time applications, and because events are sparse they consume less power than traditional cameras. One caution: unlike a 3D point cloud, the third dimension of an event cloud is <strong>time</strong>, so distances along that axis do not mean the same thing as distances in space.</p>
+<p>Event cameras are ideal for fast and dynamic scenes such as autonomous driving. They have minimal delay between a change and its capture, which matters for real-time applications, and because events are sparse they consume less power than traditional cameras. One caution: unlike a 3D point cloud, the third dimension of an event cloud is time, so distances along that axis do not mean the same thing as distances in space.</p>
 <div class="note-part"><span>Part II</span>Preparing and processing point clouds</div>
 </section>
 </section>
@@ -690,7 +690,7 @@ Figure&nbsp;13: From raw points to a clean surface: a raw point cloud with noise
 </figure>
 </div>
 </div>
-<p>An acquisition device typically outputs a raw set of (possibly many) points, maybe with extra features per point such as colours or normals. Once the point cloud is in the computer, the work has just started: it should typically be <strong>sampled</strong>, <strong>cleaned</strong> of outliers and noise, and possibly <strong>compressed</strong> before the downstream task. Each of these steps is a research problem in its own right.</p>
+<p>An acquisition device typically outputs a raw set of (possibly many) points, maybe with extra features per point such as colours or normals. Once the point cloud is in the computer, the work has just started: it should typically be sampled, cleaned of outliers and noise, and possibly compressed before the downstream task. Each of these steps is a research problem in its own right.</p>
 <section id="sampling" class="level3" data-number="5.1">
 <h3 data-number="5.1" class="anchored" data-anchor-id="sampling"><span class="header-section-number">5.1</span> Sampling</h3>
 <div class="figure-panel">
@@ -705,7 +705,7 @@ Figure&nbsp;14: Sampling a point cloud of a head: the highlighted points are sub
 </figure>
 </div>
 </div>
-<p>As a point cloud grows, so does the cost of every task on it, so point clouds are usually sampled before further processing. Simple algorithms include <strong>random sampling</strong> and <strong>farthest point sampling</strong> (FPS); they are cheap, but they are not optimized for the downstream task.</p>
+<p>As a point cloud grows, so does the cost of every task on it, so point clouds are usually sampled before further processing. Simple algorithms include random sampling and farthest point sampling (FPS); they are cheap, but they are not optimized for the downstream task.</p>
 <p>The goal of FPS is to choose points that are maximally separated from each other, giving a diverse and evenly spread subset of the original cloud <span class="citation" data-cites="eldar1997farthest">(<a href="#ref-eldar1997farthest" role="doc-biblioref">Eldar et al. 1997</a>)</span>. Given a point cloud <span class="math inline">\(\mathbf{P}\in\mathbb{R}^{n\times3}\)</span> with <span class="math inline">\(n\)</span> points and a number <span class="math inline">\(m\)</span> of points to keep:</p>
 <ol type="1">
 <li>initialize an empty set <span class="math inline">\(\mathcal{S}\)</span>;</li>
@@ -741,7 +741,7 @@ Figure&nbsp;15: Point-cloud cleaning: the same scanned statue with different amo
 </figure>
 </div>
 </div>
-<p>Raw point clouds from 3D scanners or image-based reconstruction are often contaminated with <strong>noise and outliers</strong>. Noisy data hinders downstream tasks such as object classification and surface reconstruction, so cleaning is a first step of most geometry-processing pipelines.</p>
+<p>Raw point clouds from 3D scanners or image-based reconstruction are often contaminated with noise and outliers. Noisy data hinders downstream tasks such as object classification and surface reconstruction, so cleaning is a first step of most geometry-processing pipelines.</p>
 </section>
 <section id="compression" class="level3" data-number="5.3">
 <h3 data-number="5.3" class="anchored" data-anchor-id="compression"><span class="header-section-number">5.3</span> Compression</h3>
@@ -783,7 +783,7 @@ Figure&nbsp;17: Traditional semantic labelling of an urban point cloud: each poi
 </figure>
 </div>
 </div>
-<p>The traditional pipeline <span class="citation" data-cites="weinmann2015semantic">(<a href="#ref-weinmann2015semantic" role="doc-biblioref">Weinmann et al. 2015</a>)</span> has three steps: compute <strong>handcrafted local geometric descriptors</strong> for each point (from the shape of its neighbourhood), <strong>classify</strong> each point from its descriptors, and <strong>post-process</strong> the result with spatial regularization so that neighbouring points get consistent labels.</p>
+<p>The traditional pipeline <span class="citation" data-cites="weinmann2015semantic">(<a href="#ref-weinmann2015semantic" role="doc-biblioref">Weinmann et al. 2015</a>)</span> has three steps: compute handcrafted local geometric descriptors for each point (from the shape of its neighbourhood), classify each point from its descriptors, and post-process the result with spatial regularization so that neighbouring points get consistent labels.</p>
 </section>
 <section id="image-based-methods" class="level3" data-number="6.2">
 <h3 data-number="6.2" class="anchored" data-anchor-id="image-based-methods"><span class="header-section-number">6.2</span> Image-based methods</h3>
@@ -799,7 +799,7 @@ Figure&nbsp;18: SnapNet: virtual cameras take snapshots of the reconstructed sce
 </figure>
 </div>
 </div>
-<p>Image-based methods use 2D convolutions for 3D analysis. <strong>SnapNet</strong> <span class="citation" data-cites="boulch2018snapnet">(<a href="#ref-boulch2018snapnet" role="doc-biblioref">Boulch et al. 2018</a>)</span> reconstructs a surface from the points, takes virtual snapshots of it, predicts labels on each image with a CNN, and projects the predictions back into the point cloud.</p>
+<p>Image-based methods use 2D convolutions for 3D analysis. SnapNet <span class="citation" data-cites="boulch2018snapnet">(<a href="#ref-boulch2018snapnet" role="doc-biblioref">Boulch et al. 2018</a>)</span> reconstructs a surface from the points, takes virtual snapshots of it, predicts labels on each image with a CNN, and projects the predictions back into the point cloud.</p>
 </section>
 <section id="voxel-based-methods" class="level3" data-number="6.3">
 <h3 data-number="6.3" class="anchored" data-anchor-id="voxel-based-methods"><span class="header-section-number">6.3</span> Voxel-based methods</h3>
@@ -815,11 +815,11 @@ Figure&nbsp;19: A dense 3D CNN must store every voxel of the grid, even the empt
 </figure>
 </div>
 </div>
-<p>Voxel-based methods generalize convolutions to <strong>3D grids</strong>: voxelize the cloud, then apply a 3D CNN. The problem is efficiency: memory grows cubically with the resolution. <strong>OctNet</strong> <span class="citation" data-cites="riegler2017octnet">(<a href="#ref-riegler2017octnet" role="doc-biblioref">Riegler et al. 2017</a>)</span> reduces this cost with an octree partition that uses large cells in empty regions and small cells near the surface.</p>
+<p>Voxel-based methods generalize convolutions to 3D grids: voxelize the cloud, then apply a 3D CNN. The problem is efficiency: memory grows cubically with the resolution. OctNet <span class="citation" data-cites="riegler2017octnet">(<a href="#ref-riegler2017octnet" role="doc-biblioref">Riegler et al. 2017</a>)</span> reduces this cost with an octree partition that uses large cells in empty regions and small cells near the surface.</p>
 </section>
 <section id="set-based-methods" class="level3" data-number="6.4">
 <h3 data-number="6.4" class="anchored" data-anchor-id="set-based-methods"><span class="header-section-number">6.4</span> Set-based methods</h3>
-<p><strong>PointNet</strong> <span class="citation" data-cites="qi2017pointnet">(<a href="#ref-qi2017pointnet" role="doc-biblioref">Qi, Su, et al. 2017</a>)</span> is the seminal set-based network. It is built on the permutation-invariance constraint: it computes point features <span class="math inline">\(f:\mathbb{R}^3\to\mathbb{R}^{m}\)</span> for <strong>each point independently</strong> with shared MLPs, then aggregates them with a global pooling, for example for classification. <a href="#sec-pointnet" class="quarto-xref">Section&nbsp;7</a> studies it in detail.</p>
+<p>PointNet <span class="citation" data-cites="qi2017pointnet">(<a href="#ref-qi2017pointnet" role="doc-biblioref">Qi, Su, et al. 2017</a>)</span> is the seminal set-based network. It is built on the permutation-invariance constraint: it computes point features <span class="math inline">\(f:\mathbb{R}^3\to\mathbb{R}^{m}\)</span> for each point independently with shared MLPs, then aggregates them with a global pooling, for example for classification. <a href="#sec-pointnet" class="quarto-xref">Section&nbsp;7</a> studies it in detail.</p>
 </section>
 <section id="graph-based-methods" class="level3" data-number="6.5">
 <h3 data-number="6.5" class="anchored" data-anchor-id="graph-based-methods"><span class="header-section-number">6.5</span> Graph-based methods</h3>
@@ -835,7 +835,7 @@ Figure&nbsp;20: A k-nearest-neighbour graph built on the points of a bunny: each
 </figure>
 </div>
 </div>
-<p>Graph-based methods first <strong>build a graph</strong> on the point cloud — for example, a <span class="math inline">\(k\)</span>-nearest-neighbour (<span class="math inline">\(k\)</span>-NN) graph that connects each point to its <span class="math inline">\(k\)</span> closest points — and then apply graph-based techniques such as graph neural networks (<a href="#sec-gnn" class="quarto-xref">Section&nbsp;8</a>).</p>
+<p>Graph-based methods first build a graph on the point cloud — for example, a <span class="math inline">\(k\)</span>-nearest-neighbour (<span class="math inline">\(k\)</span>-NN) graph that connects each point to its <span class="math inline">\(k\)</span> closest points — and then apply graph-based techniques such as graph neural networks (<a href="#sec-gnn" class="quarto-xref">Section&nbsp;8</a>).</p>
 </section>
 <section id="foundation-models" class="level3" data-number="6.6">
 <h3 data-number="6.6" class="anchored" data-anchor-id="foundation-models"><span class="header-section-number">6.6</span> Foundation models</h3>
@@ -851,7 +851,7 @@ Figure&nbsp;21: Seal distils 2D vision foundation models into a point-cloud netw
 </figure>
 </div>
 </div>
-<p>Foundation models now appear for point clouds too. One route, illustrated by Seal <span class="citation" data-cites="liu2023segment">(<a href="#ref-liu2023segment" role="doc-biblioref">Liu et al. 2023</a>)</span>, <strong>distils knowledge from 2D vision foundation models</strong>: because the camera and the Lidar are calibrated, each 3D point can be projected into the image, and the segments predicted by a 2D model become training signals for the 3D network.</p>
+<p>Foundation models now appear for point clouds too. One route, illustrated by Seal <span class="citation" data-cites="liu2023segment">(<a href="#ref-liu2023segment" role="doc-biblioref">Liu et al. 2023</a>)</span>, distils knowledge from 2D vision foundation models: because the camera and the Lidar are calibrated, each 3D point can be projected into the image, and the segments predicted by a 2D model become training signals for the 3D network.</p>
 <div class="note-part"><span>Part III</span>PointNet</div>
 </section>
 </section>
@@ -863,7 +863,7 @@ Figure&nbsp;21: Seal distils 2D vision foundation models into a point-cloud netw
 <p><span class="math display">\[
 \mathbf{P}=[\mathbf{p}_1,\dots,\mathbf{p}_n]^\top\in\mathbb{R}^{n\times3},
 \]</span></p>
-<p>where row <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathbf{P}\)</span> is the point <span class="math inline">\(\mathbf{p}_i^\top\)</span>. For <strong>object classification</strong>, PointNet outputs one score per candidate class, a vector in <span class="math inline">\(\mathbb{R}^k\)</span>, where <span class="math inline">\(k\)</span> is the number of classes. For <strong>semantic segmentation</strong>, it outputs one score per point and per category, a matrix in <span class="math inline">\(\mathbb{R}^{n\times m}\)</span>, where <span class="math inline">\(m\)</span> is the number of semantic categories.</p>
+<p>where row <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathbf{P}\)</span> is the point <span class="math inline">\(\mathbf{p}_i^\top\)</span>. For object classification, PointNet outputs one score per candidate class, a vector in <span class="math inline">\(\mathbb{R}^k\)</span>, where <span class="math inline">\(k\)</span> is the number of classes. For semantic segmentation, it outputs one score per point and per category, a matrix in <span class="math inline">\(\mathbb{R}^{n\times m}\)</span>, where <span class="math inline">\(m\)</span> is the number of semantic categories.</p>
 <p>The two problems are:</p>
 <ol type="1">
 <li><strong>Object classification.</strong> Let <span class="math inline">\(\mathcal{P}=\{(\mathbf{P}_i,\mathbf{y}_i)\}_{i=1}^{q}\)</span> be a dataset of <span class="math inline">\(q\)</span> point clouds, where <span class="math inline">\(\mathbf{P}_i\in\mathbb{R}^{n_i\times3}\)</span> is the <span class="math inline">\(i\)</span>th cloud, with <span class="math inline">\(n_i\)</span> points, and <span class="math inline">\(\mathbf{y}_i\)</span> is its label. The goal is to learn a function <span class="math inline">\(f(\mathbf{P}_i;\boldsymbol{\theta})=\hat{\mathbf{y}}_i\)</span> that predicts the correct label, where <span class="math inline">\(f\)</span> is a neural network with parameters <span class="math inline">\(\boldsymbol{\theta}\)</span>.</li>
@@ -875,17 +875,17 @@ Figure&nbsp;21: Seal distils 2D vision foundation models into a point-cloud netw
 <h3 data-number="7.2" class="anchored" data-anchor-id="properties"><span class="header-section-number">7.2</span> Properties</h3>
 <p>PointNet, proposed in 2017 by Qi <em>et al.</em> at Stanford <span class="citation" data-cites="qi2017pointnet">(<a href="#ref-qi2017pointnet" role="doc-biblioref">Qi, Su, et al. 2017</a>)</span>, is an extremely simple model with a huge impact on geometry processing. Its main properties:</p>
 <ul>
-<li><strong>Direct processing:</strong> it operates on the points directly, without converting them to voxels or images.</li>
-<li><strong>Permutation invariance:</strong> its output is the same whatever the order of the input points.</li>
-<li><strong>Global feature learning:</strong> a max pooling aggregates information from all points into one feature of the whole shape.</li>
-<li><strong>Per-point feature learning:</strong> before pooling, a shared MLP computes a feature for each point independently. These features describe individual points, not their neighbourhoods: PointNet has no notion of local structure (<a href="#sec-pointnet-issues" class="quarto-xref">Section&nbsp;7.8</a>).</li>
-<li><strong>End-to-end learning:</strong> the whole network, from input to output, is trained jointly.</li>
-<li><strong>Robustness to missing points:</strong> it handles variations in density and point clouds with up to 50% of the points missing on the tested dataset.</li>
-<li><strong>Scalability:</strong> it handles clouds with different numbers of points.</li>
+<li>Direct processing: it operates on the points directly, without converting them to voxels or images.</li>
+<li>Permutation invariance: its output is the same whatever the order of the input points.</li>
+<li>Global feature learning: a max pooling aggregates information from all points into one feature of the whole shape.</li>
+<li>Per-point feature learning: before pooling, a shared MLP computes a feature for each point independently. These features describe individual points, not their neighbourhoods: PointNet has no notion of local structure (<a href="#sec-pointnet-issues" class="quarto-xref">Section&nbsp;7.8</a>).</li>
+<li>End-to-end learning: the whole network, from input to output, is trained jointly.</li>
+<li>Robustness to missing points: it handles variations in density and point clouds with up to 50% of the points missing on the tested dataset.</li>
+<li>Scalability: it handles clouds with different numbers of points.</li>
 </ul>
 <div class="definition">
 <p><strong>Definition 1 — Permutation invariance</strong></p>
-<p>Let <span class="math inline">\(\boldsymbol{\Pi}\in\{0,1\}^{n\times n}\)</span> be a permutation matrix, so that <span class="math inline">\(\boldsymbol{\Pi}\mathbf{P}\)</span> lists the same points as <span class="math inline">\(\mathbf{P}\)</span> in another order. A function <span class="math inline">\(f\)</span> of a point cloud is <strong>permutation invariant</strong> if <span class="math display">\[
+<p>Let <span class="math inline">\(\boldsymbol{\Pi}\in\{0,1\}^{n\times n}\)</span> be a permutation matrix, so that <span class="math inline">\(\boldsymbol{\Pi}\mathbf{P}\)</span> lists the same points as <span class="math inline">\(\mathbf{P}\)</span> in another order. A function <span class="math inline">\(f\)</span> of a point cloud is permutation invariant if <span class="math display">\[
 f(\boldsymbol{\Pi}\mathbf{P})=f(\mathbf{P})\quad\text{for every permutation matrix }\boldsymbol{\Pi}.
 \]</span></p>
 </div>
@@ -904,17 +904,17 @@ Figure&nbsp;22: The PointNet classification network. The <span class="math inlin
 </figure>
 </div>
 </div>
-<p>Ignore the input and feature transforms for now. The classification network is a composition of MLP layers whose weights are <strong>shared</strong> across points: the same layer is applied to every row of <span class="math inline">\(\mathbf{P}\)</span>. The first layer, for example, computes</p>
+<p>Ignore the input and feature transforms for now. The classification network is a composition of MLP layers whose weights are shared across points: the same layer is applied to every row of <span class="math inline">\(\mathbf{P}\)</span>. The first layer, for example, computes</p>
 <p><span class="math display">\[
 \mathbf{H}_1=\sigma(\mathbf{P}\mathbf{W}_1),
 \]</span></p>
-<p>where <span class="math inline">\(\mathbf{P}\in\mathbb{R}^{n\times3}\)</span> is the point cloud, <span class="math inline">\(\mathbf{W}_1\in\mathbb{R}^{3\times64}\)</span> is the matrix of learnable parameters (a linear projection), <span class="math inline">\(\sigma(\cdot)\)</span> is the ReLU function applied entrywise, and <span class="math inline">\(\mathbf{H}_1\in\mathbb{R}^{n\times64}\)</span> holds one 64-dimensional feature per point (the bias is omitted). Because the product acts row by row, point <span class="math inline">\(i\)</span>’s feature depends only on <span class="math inline">\(\mathbf{p}_i\)</span>. In practice, <strong>batch normalization</strong> is added to each layer.</p>
-<p>After the shared mlp(64,128,1024), we obtain a matrix <span class="math inline">\(\mathbf{H}\in\mathbb{R}^{n\times1024}\)</span>: one feature per point. To classify the whole cloud, these <span class="math inline">\(n\)</span> rows must be aggregated, and the aggregation must not depend on the order of the points. PointNet uses a <strong>global max pooling</strong>:</p>
+<p>where <span class="math inline">\(\mathbf{P}\in\mathbb{R}^{n\times3}\)</span> is the point cloud, <span class="math inline">\(\mathbf{W}_1\in\mathbb{R}^{3\times64}\)</span> is the matrix of learnable parameters (a linear projection), <span class="math inline">\(\sigma(\cdot)\)</span> is the ReLU function applied entrywise, and <span class="math inline">\(\mathbf{H}_1\in\mathbb{R}^{n\times64}\)</span> holds one 64-dimensional feature per point (the bias is omitted). Because the product acts row by row, point <span class="math inline">\(i\)</span>’s feature depends only on <span class="math inline">\(\mathbf{p}_i\)</span>. In practice, batch normalization is added to each layer.</p>
+<p>After the shared mlp(64,128,1024), we obtain a matrix <span class="math inline">\(\mathbf{H}\in\mathbb{R}^{n\times1024}\)</span>: one feature per point. To classify the whole cloud, these <span class="math inline">\(n\)</span> rows must be aggregated, and the aggregation must not depend on the order of the points. PointNet uses a global max pooling:</p>
 <p><span id="eq-max-pool"><span class="math display">\[
 \mathbf{g}(c)=\max_{i=1,\dots,n}\mathbf{H}(i,c),\qquad c=1,\dots,1024,
 \tag{3}\]</span></span></p>
 <p>where <span class="math inline">\(\mathbf{g}\in\mathbb{R}^{1024}\)</span> is the global feature, <span class="math inline">\(\mathbf{H}(i,c)\)</span> is feature <span class="math inline">\(c\)</span> of point <span class="math inline">\(i\)</span>, and the maximum runs over all points. Other symmetric functions, such as the mean or the sum, can be used as well.</p>
-<p>Why is this invariant? Permuting the points permutes the rows of every shared layer’s output, since <span class="math inline">\(\sigma(\boldsymbol{\Pi}\mathbf{P}\mathbf{W})=\boldsymbol{\Pi}\,\sigma(\mathbf{P}\mathbf{W})\)</span> for a permutation matrix <span class="math inline">\(\boldsymbol{\Pi}\)</span>; the shared layers are <strong>permutation equivariant</strong>. The maximum over rows ignores their order, so <span class="math inline">\(\mathbf{g}\)</span>, and hence the final scores computed from it by mlp(512,256,<span class="math inline">\(k\)</span>), is <strong>permutation invariant</strong>. The same argument explains why PointNet accepts any number of points <span class="math inline">\(n\)</span>: the weights act on one point at a time and never depend on <span class="math inline">\(n\)</span>.</p>
+<p>Why is this invariant? Permuting the points permutes the rows of every shared layer’s output, since <span class="math inline">\(\sigma(\boldsymbol{\Pi}\mathbf{P}\mathbf{W})=\boldsymbol{\Pi}\,\sigma(\mathbf{P}\mathbf{W})\)</span> for a permutation matrix <span class="math inline">\(\boldsymbol{\Pi}\)</span>; the shared layers are permutation equivariant. The maximum over rows ignores their order, so <span class="math inline">\(\mathbf{g}\)</span>, and hence the final scores computed from it by mlp(512,256,<span class="math inline">\(k\)</span>), is permutation invariant. The same argument explains why PointNet accepts any number of points <span class="math inline">\(n\)</span>: the weights act on one point at a time and never depend on <span class="math inline">\(n\)</span>.</p>
 </section>
 <section id="segmentation-network" class="level3" data-number="7.4">
 <h3 data-number="7.4" class="anchored" data-anchor-id="segmentation-network"><span class="header-section-number">7.4</span> Segmentation network</h3>
@@ -946,7 +946,7 @@ Figure&nbsp;24: The input transform and the feature transform are small networks
 </figure>
 </div>
 </div>
-<p>The input and feature transforms are networks that resemble PointNet, called <strong>T-Nets</strong>. The difference is that they output a <span class="math inline">\(3\times3\)</span> and a <span class="math inline">\(64\times64\)</span> matrix instead of a feature representation. These matrices act as affine transformations that align the input. The output of the input transform, for example, is</p>
+<p>The input and feature transforms are networks that resemble PointNet, called T-Nets. The difference is that they output a <span class="math inline">\(3\times3\)</span> and a <span class="math inline">\(64\times64\)</span> matrix instead of a feature representation. These matrices act as affine transformations that align the input. The output of the input transform, for example, is</p>
 <p><span class="math display">\[
 \mathbf{P}\mathbf{F}_{\mathrm{in}},
 \]</span></p>
@@ -954,8 +954,8 @@ Figure&nbsp;24: The input transform and the feature transform are small networks
 </section>
 <section id="loss-and-training" class="level3" data-number="7.6">
 <h3 data-number="7.6" class="anchored" data-anchor-id="loss-and-training"><span class="header-section-number">7.6</span> Loss and training</h3>
-<p>To complete the pipeline, we need a loss function and an optimizer. Both classification and segmentation use the <strong>cross-entropy loss</strong>. For classification, it compares the <span class="math inline">\(k\)</span>-dimensional output of the classification branch with the ground-truth class; for segmentation, every point needs a class, and the loss compares each point’s <span class="math inline">\(m\)</span>-dimensional output with its ground truth. Aggregating these losses over a mini-batch gives the supervised loss <span class="math inline">\(\mathcal{L}_s\)</span>.</p>
-<p>PointNet also encourages the feature transform to be close to an <strong>orthogonal matrix</strong>, so that it does not distort the features too much:</p>
+<p>To complete the pipeline, we need a loss function and an optimizer. Both classification and segmentation use the cross-entropy loss. For classification, it compares the <span class="math inline">\(k\)</span>-dimensional output of the classification branch with the ground-truth class; for segmentation, every point needs a class, and the loss compares each point’s <span class="math inline">\(m\)</span>-dimensional output with its ground truth. Aggregating these losses over a mini-batch gives the supervised loss <span class="math inline">\(\mathcal{L}_s\)</span>.</p>
+<p>PointNet also encourages the feature transform to be close to an orthogonal matrix, so that it does not distort the features too much:</p>
 <p><span class="math display">\[
 \mathcal{L}_{\mathrm{reg}}=\big\lVert\mathbf{I}-\mathbf{F}_{\mathrm{feat}}\mathbf{F}_{\mathrm{feat}}^\top\big\rVert_F^2,
 \qquad
@@ -980,8 +980,8 @@ Figure&nbsp;25: PointNet semantic segmentation of indoor scenes: input point clo
 </section>
 <section id="sec-pointnet-issues" class="level3" data-number="7.8">
 <h3 data-number="7.8" class="anchored" data-anchor-id="sec-pointnet-issues"><span class="header-section-number">7.8</span> Issues with PointNet</h3>
-<p>The main problem of PointNet is that it <strong>does not capture the local structure</strong> of the point cloud. Each point’s representation is updated independently by the shared MLPs, and information is aggregated only at the very end, by the global pooling. A point never sees its neighbours.</p>
-<p>The follow-up work, <strong>PointNet++</strong> <span class="citation" data-cites="qi2017pointnetpp">(<a href="#ref-qi2017pointnetpp" role="doc-biblioref">Qi, Yi, et al. 2017</a>)</span>, adds local structure hierarchically: it samples centroids with farthest point sampling, groups the neighbours within a radius of each centroid, and applies a small PointNet to each group; repeating this builds features at growing scales. <strong>Graphs</strong> make these neighbourhoods explicit: connect each point to its nearest neighbours and let information flow along the edges.</p>
+<p>The main problem of PointNet is that it does not capture the local structure of the point cloud. Each point’s representation is updated independently by the shared MLPs, and information is aggregated only at the very end, by the global pooling. A point never sees its neighbours.</p>
+<p>The follow-up work, PointNet++ <span class="citation" data-cites="qi2017pointnetpp">(<a href="#ref-qi2017pointnetpp" role="doc-biblioref">Qi, Yi, et al. 2017</a>)</span>, adds local structure hierarchically: it samples centroids with farthest point sampling, groups the neighbours within a radius of each centroid, and applies a small PointNet to each group; repeating this builds features at growing scales. Graphs make these neighbourhoods explicit: connect each point to its nearest neighbours and let information flow along the edges.</p>
 <div class="note-part"><span>Part IV</span>Graph neural networks</div>
 </section>
 </section>
@@ -1000,7 +1000,7 @@ Figure&nbsp;26: Beyond isolated data points: in many problems the relations betw
 </figure>
 </div>
 </div>
-<p>Standard deep learning treats samples as isolated data points. A graph adds <strong>structure</strong>: it records which data points are related, and a GNN combines deep learning with this structure.</p>
+<p>Standard deep learning treats samples as isolated data points. A graph adds structure: it records which data points are related, and a GNN combines deep learning with this structure.</p>
 <section id="what-is-a-graph" class="level3" data-number="8.1">
 <h3 data-number="8.1" class="anchored" data-anchor-id="what-is-a-graph"><span class="header-section-number">8.1</span> What is a graph?</h3>
 <div class="figure-panel">
@@ -1020,13 +1020,13 @@ Figure&nbsp;27: A graph <span class="math inline">\(G=(\mathcal{V},\mathcal{E})\
 <section id="basic-definitions" class="level3" data-number="8.2">
 <h3 data-number="8.2" class="anchored" data-anchor-id="basic-definitions"><span class="header-section-number">8.2</span> Basic definitions</h3>
 <ul>
-<li>A <strong>graph signal</strong> is a function <span class="math inline">\(x:\mathcal{V}\to\mathbb{R}\)</span> that assigns a value to each node; we store it as a vector <span class="math inline">\(\mathbf{x}\in\mathbb{R}^N\)</span>, where <span class="math inline">\(\mathbf{x}(i)\)</span> is the value at node <span class="math inline">\(i\)</span>. With <span class="math inline">\(F\)</span> values per node, the signals form a matrix <span class="math inline">\(\mathbf{X}\in\mathbb{R}^{N\times F}\)</span>.</li>
-<li>The <strong>adjacency matrix</strong> <span class="math inline">\(\mathbf{A}\in\mathbb{R}^{N\times N}\)</span> has <span class="math inline">\(\mathbf{A}(i,j)=a_{ij}\neq0\)</span> if there is an edge from <span class="math inline">\(i\)</span> to <span class="math inline">\(j\)</span>, and <span class="math inline">\(0\)</span> otherwise. For a weighted graph, <span class="math inline">\(a_{ij}\)</span> is the weight between nodes <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>; for an unweighted graph, <span class="math inline">\(a_{ij}=1\)</span>.</li>
-<li>The <strong>degree matrix</strong> <span class="math inline">\(\mathbf{D}=\operatorname{diag}(\mathbf{A}\mathbf{1})\in\mathbb{R}^{N\times N}\)</span> is diagonal, with <span class="math inline">\(\mathbf{D}(i,i)=\sum_{j=1}^{N}\mathbf{A}(i,j)\)</span>, where <span class="math inline">\(\mathbf{1}\)</span> is the all-ones vector.</li>
-<li>The <strong>combinatorial Laplacian</strong> is <span class="math inline">\(\mathbf{L}=\mathbf{D}-\mathbf{A}\)</span>.</li>
-<li>The <strong>normalized adjacency</strong> is <span class="math inline">\(\hat{\mathbf{A}}=\mathbf{D}^{-1/2}\mathbf{A}\mathbf{D}^{-1/2}\)</span>, and the <strong>normalized Laplacian</strong> is <span class="math inline">\(\hat{\mathbf{L}}=\mathbf{D}^{-1/2}\mathbf{L}\mathbf{D}^{-1/2}\)</span>.</li>
+<li>A graph signal is a function <span class="math inline">\(x:\mathcal{V}\to\mathbb{R}\)</span> that assigns a value to each node; we store it as a vector <span class="math inline">\(\mathbf{x}\in\mathbb{R}^N\)</span>, where <span class="math inline">\(\mathbf{x}(i)\)</span> is the value at node <span class="math inline">\(i\)</span>. With <span class="math inline">\(F\)</span> values per node, the signals form a matrix <span class="math inline">\(\mathbf{X}\in\mathbb{R}^{N\times F}\)</span>.</li>
+<li>The adjacency matrix <span class="math inline">\(\mathbf{A}\in\mathbb{R}^{N\times N}\)</span> has <span class="math inline">\(\mathbf{A}(i,j)=a_{ij}\neq0\)</span> if there is an edge from <span class="math inline">\(i\)</span> to <span class="math inline">\(j\)</span>, and <span class="math inline">\(0\)</span> otherwise. For a weighted graph, <span class="math inline">\(a_{ij}\)</span> is the weight between nodes <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>; for an unweighted graph, <span class="math inline">\(a_{ij}=1\)</span>.</li>
+<li>The degree matrix <span class="math inline">\(\mathbf{D}=\operatorname{diag}(\mathbf{A}\mathbf{1})\in\mathbb{R}^{N\times N}\)</span> is diagonal, with <span class="math inline">\(\mathbf{D}(i,i)=\sum_{j=1}^{N}\mathbf{A}(i,j)\)</span>, where <span class="math inline">\(\mathbf{1}\)</span> is the all-ones vector.</li>
+<li>The combinatorial Laplacian is <span class="math inline">\(\mathbf{L}=\mathbf{D}-\mathbf{A}\)</span>.</li>
+<li>The normalized adjacency is <span class="math inline">\(\hat{\mathbf{A}}=\mathbf{D}^{-1/2}\mathbf{A}\mathbf{D}^{-1/2}\)</span>, and the normalized Laplacian is <span class="math inline">\(\hat{\mathbf{L}}=\mathbf{D}^{-1/2}\mathbf{L}\mathbf{D}^{-1/2}\)</span>.</li>
 </ul>
-<p><span class="math inline">\(\mathbf{A}\)</span>, <span class="math inline">\(\mathbf{L}\)</span>, <span class="math inline">\(\hat{\mathbf{A}}\)</span>, and <span class="math inline">\(\hat{\mathbf{L}}\)</span> are all <strong>graph shift operators</strong>, written <span class="math inline">\(\mathbf{S}\)</span>: matrices whose entry <span class="math inline">\(\mathbf{S}(i,j)\)</span> can be nonzero only when <span class="math inline">\(i=j\)</span> or <span class="math inline">\((i,j)\)</span> is an edge. The specific choice of <span class="math inline">\(\mathbf{S}\)</span> matters in practice.</p>
+<p><span class="math inline">\(\mathbf{A}\)</span>, <span class="math inline">\(\mathbf{L}\)</span>, <span class="math inline">\(\hat{\mathbf{A}}\)</span>, and <span class="math inline">\(\hat{\mathbf{L}}\)</span> are all graph shift operators, written <span class="math inline">\(\mathbf{S}\)</span>: matrices whose entry <span class="math inline">\(\mathbf{S}(i,j)\)</span> can be nonzero only when <span class="math inline">\(i=j\)</span> or <span class="math inline">\((i,j)\)</span> is an edge. The specific choice of <span class="math inline">\(\mathbf{S}\)</span> matters in practice.</p>
 <div class="figure-panel">
 <div id="fig-adjacency" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four purple nodes numbered 1 to 4 with coloured arrows: green between 1 and 2, red from 1 to 3, blue between 2 and 3, and black between 2 and 4 and from 4 to 3">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1065,7 +1065,7 @@ Figure&nbsp;29: An impulse at one node spreads one hop for each power of <span c
 </figure>
 </div>
 </div>
-<p>For graph signals, a <strong>graph convolution</strong> is a polynomial in a matrix representation of the graph:</p>
+<p>For graph signals, a graph convolution is a polynomial in a matrix representation of the graph:</p>
 <p><span id="eq-graph-filter"><span class="math display">\[
 \mathbf{z}=h_0\mathbf{S}^0\mathbf{x}+h_1\mathbf{S}^1\mathbf{x}+h_2\mathbf{S}^2\mathbf{x}+\dots=\sum_{k=0}^{\infty}h_k\mathbf{S}^k\mathbf{x},
 \tag{4}\]</span></span></p>
@@ -1085,14 +1085,14 @@ Figure&nbsp;30: A GNN layer is a graph convolution followed by a pointwise nonli
 </figure>
 </div>
 </div>
-<p>Like a CNN, a GNN is a composition of functions (layers). Each layer is a <strong>graph convolution</strong> followed by a pointwise nonlinearity:</p>
+<p>Like a CNN, a GNN is a composition of functions (layers). Each layer is a graph convolution followed by a pointwise nonlinearity:</p>
 <p><span class="math display">\[
 \mathbf{z}_\ell=\sum_{k=0}^{K-1}h_{\ell k}\,\mathbf{S}^k\mathbf{x}_{\ell-1},
 \qquad
 \mathbf{x}_\ell=\sigma(\mathbf{z}_\ell),
 \]</span></p>
 <p>where <span class="math inline">\(\ell\)</span> is the layer index, <span class="math inline">\(\mathbf{x}_0=\mathbf{x}\)</span> is the input signal, <span class="math inline">\(h_{\ell k}\)</span> are the filter coefficients of layer <span class="math inline">\(\ell\)</span>, <span class="math inline">\(K\)</span> is the number of filter taps, <span class="math inline">\(\sigma\)</span> is a nonlinearity such as ReLU, and <span class="math inline">\(\mathbf{x}_\ell\)</span> is the output of layer <span class="math inline">\(\ell\)</span>. After the last layer, the network computes <span class="math inline">\(\mathbf{x}_L=f(\mathbf{x};\mathbf{S},\boldsymbol{\Theta})\)</span>, where <span class="math inline">\(L\)</span> is the number of layers and <span class="math inline">\(\boldsymbol{\Theta}\)</span> collects all the coefficients.</p>
-<p>GNNs recover CNNs as a special case. If <span class="math inline">\(\mathbf{S}\)</span> describes a <strong>directed line graph</strong> — each node connected to the next — then <span class="math inline">\(\mathbf{S}\mathbf{x}\)</span> shifts the signal by one position, <span class="math inline">\(\sum_k h_k\mathbf{S}^k\mathbf{x}\)</span> is a 1D convolution with kernel <span class="math inline">\((h_0,h_1,\dots)\)</span>, and the GNN becomes a CNN.</p>
+<p>GNNs recover CNNs as a special case. If <span class="math inline">\(\mathbf{S}\)</span> describes a directed line graph — each node connected to the next — then <span class="math inline">\(\mathbf{S}\mathbf{x}\)</span> shifts the signal by one position, <span class="math inline">\(\sum_k h_k\mathbf{S}^k\mathbf{x}\)</span> is a 1D convolution with kernel <span class="math inline">\((h_0,h_1,\dots)\)</span>, and the GNN becomes a CNN.</p>
 </section>
 <section id="graph-convolutional-network-gcn" class="level3" data-number="8.5">
 <h3 data-number="8.5" class="anchored" data-anchor-id="graph-convolutional-network-gcn"><span class="header-section-number">8.5</span> Graph Convolutional Network (GCN)</h3>
@@ -1108,7 +1108,7 @@ Figure&nbsp;31: A two-layer GCN for node classification: each layer multiplies t
 </figure>
 </div>
 </div>
-<p>The <strong>Graph Convolutional Network</strong> (GCN) <span class="citation" data-cites="kipf2017semi">(<a href="#ref-kipf2017semi" role="doc-biblioref">Kipf and Welling 2017</a>)</span> is one of the most widely used GNNs, thanks to its simplicity and computational efficiency. It keeps only the first-order term of <a href="#eq-graph-filter" class="quarto-xref">Equation&nbsp;4</a>, with self-loops added and a symmetric normalization. A two-layer GCN for node classification computes</p>
+<p>The Graph Convolutional Network (GCN) <span class="citation" data-cites="kipf2017semi">(<a href="#ref-kipf2017semi" role="doc-biblioref">Kipf and Welling 2017</a>)</span> is one of the most widely used GNNs, thanks to its simplicity and computational efficiency. It keeps only the first-order term of <a href="#eq-graph-filter" class="quarto-xref">Equation&nbsp;4</a>, with self-loops added and a symmetric normalization. A two-layer GCN for node classification computes</p>
 <p><span class="math display">\[
 \mathbf{H}^{(1)}=\operatorname{ReLU}\!\big(\tilde{\mathbf{D}}^{-1/2}\tilde{\mathbf{A}}\tilde{\mathbf{D}}^{-1/2}\mathbf{X}\mathbf{W}^{(0)}\big),
 \qquad
@@ -1135,13 +1135,13 @@ Figure&nbsp;32: Message passing at node 4: each neighbour <span class="math inli
 </figure>
 </div>
 </div>
-<p>In practice, GCNs are implemented with the <strong>message-passing</strong> framework <span class="citation" data-cites="gilmer2017neural">(<a href="#ref-gilmer2017neural" role="doc-biblioref">Gilmer et al. 2017</a>)</span> rather than the matrix products above. The Message Passing Neural Network (MPNN) also generalizes the GCN, and many GNNs are implemented as MPNNs. At layer <span class="math inline">\(l\)</span>, every node <span class="math inline">\(i\)</span> computes</p>
+<p>In practice, GCNs are implemented with the message-passing framework <span class="citation" data-cites="gilmer2017neural">(<a href="#ref-gilmer2017neural" role="doc-biblioref">Gilmer et al. 2017</a>)</span> rather than the matrix products above. The Message Passing Neural Network (MPNN) also generalizes the GCN, and many GNNs are implemented as MPNNs. At layer <span class="math inline">\(l\)</span>, every node <span class="math inline">\(i\)</span> computes</p>
 <p><span id="eq-mpnn"><span class="math display">\[
 \mathbf{m}_i^{(l+1)}=\sum_{j\in\mathcal{N}_i}\mathbf{S}(i,j)\,\psi_l\big(\mathbf{h}_i^{(l)},\mathbf{h}_j^{(l)}\big),
 \qquad
 \mathbf{h}_i^{(l+1)}=\phi_l\big(\mathbf{h}_i^{(l)},\mathbf{m}_i^{(l+1)}\big),
 \tag{5}\]</span></span></p>
-<p>where <span class="math inline">\(\mathbf{h}_i^{(l)}\)</span> is the feature (state) of node <span class="math inline">\(i\)</span> at layer <span class="math inline">\(l\)</span>, <span class="math inline">\(\mathcal{N}_i\)</span> is the set of neighbours of node <span class="math inline">\(i\)</span>, <span class="math inline">\(\mathbf{S}(i,j)\)</span> is the weight of the edge between <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, <span class="math inline">\(\psi_l\)</span> is a learnable <strong>message function</strong>, <span class="math inline">\(\mathbf{m}_i^{(l+1)}\)</span> is the aggregated message, and <span class="math inline">\(\phi_l\)</span> is a learnable <strong>update function</strong>. Because the sum does not depend on the order of the neighbours, message passing is permutation invariant at each node — exactly what a point cloud requires. The GCN is the case where <span class="math inline">\(\psi_l\)</span> is a linear map of <span class="math inline">\(\mathbf{h}_j^{(l)}\)</span> and <span class="math inline">\(\phi_l\)</span> applies a nonlinearity to the message.</p>
+<p>where <span class="math inline">\(\mathbf{h}_i^{(l)}\)</span> is the feature (state) of node <span class="math inline">\(i\)</span> at layer <span class="math inline">\(l\)</span>, <span class="math inline">\(\mathcal{N}_i\)</span> is the set of neighbours of node <span class="math inline">\(i\)</span>, <span class="math inline">\(\mathbf{S}(i,j)\)</span> is the weight of the edge between <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, <span class="math inline">\(\psi_l\)</span> is a learnable message function, <span class="math inline">\(\mathbf{m}_i^{(l+1)}\)</span> is the aggregated message, and <span class="math inline">\(\phi_l\)</span> is a learnable update function. Because the sum does not depend on the order of the neighbours, message passing is permutation invariant at each node — exactly what a point cloud requires. The GCN is the case where <span class="math inline">\(\psi_l\)</span> is a linear map of <span class="math inline">\(\mathbf{h}_j^{(l)}\)</span> and <span class="math inline">\(\phi_l\)</span> applies a nonlinearity to the message.</p>
 </section>
 <section id="what-can-we-do-with-the-outputs-of-a-gnn" class="level3" data-number="8.7">
 <h3 data-number="8.7" class="anchored" data-anchor-id="what-can-we-do-with-the-outputs-of-a-gnn"><span class="header-section-number">8.7</span> What can we do with the outputs of a GNN?</h3>
@@ -1159,16 +1159,16 @@ Figure&nbsp;33: A GNN maps the inputs <span class="math inline">\((\mathbf{X},\m
 </div>
 <p>The GNN turns input features <span class="math inline">\(\mathbf{X}\)</span> into node embeddings <span class="math inline">\(\mathbf{H}\)</span>, with row <span class="math inline">\(\mathbf{h}_i\)</span> for node <span class="math inline">\(i\)</span>. A small network <span class="math inline">\(f\)</span> then solves the task:</p>
 <ul>
-<li><strong>node classification:</strong> <span class="math inline">\(\mathbf{z}_i=f(\mathbf{h}_i)\)</span>, one prediction per node;</li>
-<li><strong>graph classification:</strong> <span class="math inline">\(\mathbf{z}_G=f\big(\sum_i\mathbf{h}_i\big)\)</span>, one prediction for the whole graph from a permutation-invariant readout;</li>
-<li><strong>link prediction:</strong> <span class="math inline">\(\mathbf{z}_{ij}=f(\mathbf{h}_i,\mathbf{h}_j)\)</span>, one prediction per pair of nodes.</li>
+<li>node classification: <span class="math inline">\(\mathbf{z}_i=f(\mathbf{h}_i)\)</span>, one prediction per node;</li>
+<li>graph classification: <span class="math inline">\(\mathbf{z}_G=f\big(\sum_i\mathbf{h}_i\big)\)</span>, one prediction for the whole graph from a permutation-invariant readout;</li>
+<li>link prediction: <span class="math inline">\(\mathbf{z}_{ij}=f(\mathbf{h}_i,\mathbf{h}_j)\)</span>, one prediction per pair of nodes.</li>
 </ul>
-<p>For point clouds, <strong>semantic segmentation is node classification</strong> and <strong>object classification is graph classification</strong>. To learn more about GNNs, see the course <a href="../../teaching/machine-learning-with-graphs/index.html">Machine Learning with Graphs</a>, in particular its <a href="../../teaching/machine-learning-with-graphs/lecture-02.html">lecture on graph neural networks</a>.</p>
+<p>For point clouds, semantic segmentation is node classification and object classification is graph classification. To learn more about GNNs, see the course <a href="../../teaching/machine-learning-with-graphs/index.html">Machine Learning with Graphs</a>, in particular its <a href="../../teaching/machine-learning-with-graphs/lecture-02.html">lecture on graph neural networks</a>.</p>
 </section>
 </section>
 <section id="deepgcns-for-point-clouds" class="level2" data-number="9">
 <h2 data-number="9" class="anchored" data-anchor-id="deepgcns-for-point-clouds"><span class="header-section-number">9</span> DeepGCNs for point clouds</h2>
-<p>Li <em>et al.</em> <span class="citation" data-cites="li2019deepgcns li2023deepgcns">(<a href="#ref-li2019deepgcns" role="doc-biblioref">Li et al. 2019</a>, <a href="#ref-li2023deepgcns" role="doc-biblioref">2023</a>)</span> carried out an extensive study of GNNs for point clouds. Their main contribution was to show that <strong>deep</strong> GNNs are effective for point-cloud processing, using three strategies: residual connections, dense connections, and dilated convolutions. Point-cloud classification becomes a graph classification problem, and semantic segmentation a node classification problem. Their original method used edge convolutions <span class="citation" data-cites="wang2019dynamic">(<a href="#ref-wang2019dynamic" role="doc-biblioref">Wang et al. 2019</a>)</span>; here we write the layers as GCNs.</p>
+<p>Li <em>et al.</em> <span class="citation" data-cites="li2019deepgcns li2023deepgcns">(<a href="#ref-li2019deepgcns" role="doc-biblioref">Li et al. 2019</a>, <a href="#ref-li2023deepgcns" role="doc-biblioref">2023</a>)</span> carried out an extensive study of GNNs for point clouds. Their main contribution was to show that deep GNNs are effective for point-cloud processing, using three strategies: residual connections, dense connections, and dilated convolutions. Point-cloud classification becomes a graph classification problem, and semantic segmentation a node classification problem. Their original method used edge convolutions <span class="citation" data-cites="wang2019dynamic">(<a href="#ref-wang2019dynamic" role="doc-biblioref">Wang et al. 2019</a>)</span>; here we write the layers as GCNs.</p>
 <section id="residual-connections" class="level3" data-number="9.1">
 <h3 data-number="9.1" class="anchored" data-anchor-id="residual-connections"><span class="header-section-number">9.1</span> Residual connections</h3>
 <div class="figure-panel">
@@ -1183,11 +1183,11 @@ Figure&nbsp;34: A residual block: two weight layers compute <span class="math in
 </figure>
 </div>
 </div>
-<p>The paper on residual networks <span class="citation" data-cites="he2016deep">(<a href="#ref-he2016deep" role="doc-biblioref">He et al. 2016</a>)</span> is arguably one of the most influential works of the last decade in computer vision. The idea is extremely simple and very effective: if <span class="math inline">\(\mathbf{x}\)</span> is the output of the previous layer and <span class="math inline">\(\mathcal{F}(\mathbf{x})\)</span> the output of the current layer, a <strong>residual connection</strong> outputs</p>
+<p>The paper on residual networks <span class="citation" data-cites="he2016deep">(<a href="#ref-he2016deep" role="doc-biblioref">He et al. 2016</a>)</span> is arguably one of the most influential works of the last decade in computer vision. The idea is extremely simple and very effective: if <span class="math inline">\(\mathbf{x}\)</span> is the output of the previous layer and <span class="math inline">\(\mathcal{F}(\mathbf{x})\)</span> the output of the current layer, a residual connection outputs</p>
 <p><span class="math display">\[
 \mathcal{F}(\mathbf{x})+\mathbf{x},
 \]</span></p>
-<p>where <span class="math inline">\(\mathcal{F}\)</span> is the function computed by the layer (or block of layers). The identity path lets gradients flow directly to earlier layers, which alleviates <strong>vanishing gradients</strong> in deep networks (see <a href="../../teaching/deep-learning-for-computer-vision/lecture-01.html#resnet-learn-a-residual-correction">Lecture 1</a>).</p>
+<p>where <span class="math inline">\(\mathcal{F}\)</span> is the function computed by the layer (or block of layers). The identity path lets gradients flow directly to earlier layers, which alleviates vanishing gradients in deep networks (see <a href="../../teaching/deep-learning-for-computer-vision/lecture-01.html#resnet-learn-a-residual-correction">Lecture 1</a>).</p>
 </section>
 <section id="residual-connections-in-gnns" class="level3" data-number="9.2">
 <h3 data-number="9.2" class="anchored" data-anchor-id="residual-connections-in-gnns"><span class="header-section-number">9.2</span> Residual connections in GNNs</h3>
@@ -1203,7 +1203,7 @@ Figure&nbsp;35: The ResGCN backbone: a stack of GCN blocks with <span class="mat
 </figure>
 </div>
 </div>
-<p>Li <em>et al.</em> adopted the same idea in GNNs. There is empirical evidence that residual connections help with vanishing gradients and with <strong>over-smoothing</strong> — the tendency of node features to become indistinguishable as layers are added, which remains an open problem for GNNs. If layer <span class="math inline">\(l\)</span> of a GCN computes</p>
+<p>Li <em>et al.</em> adopted the same idea in GNNs. There is empirical evidence that residual connections help with vanishing gradients and with over-smoothing — the tendency of node features to become indistinguishable as layers are added, which remains an open problem for GNNs. If layer <span class="math inline">\(l\)</span> of a GCN computes</p>
 <p><span class="math display">\[
 \mathbf{H}^{(l)}=\sigma\!\big(\tilde{\mathbf{D}}^{-1/2}\tilde{\mathbf{A}}\tilde{\mathbf{D}}^{-1/2}\mathbf{H}^{(l-1)}\mathbf{W}^{(l)}\big),
 \]</span></p>
@@ -1223,7 +1223,7 @@ Figure&nbsp;36: Top: dilated convolution on an image grid, with dilation 1, 2, a
 </figure>
 </div>
 </div>
-<p>Yu and Koltun <span class="citation" data-cites="yu2016multi">(<a href="#ref-yu2016multi" role="doc-biblioref">Yu and Koltun 2016</a>)</span> proposed <strong>dilated convolutions</strong> as an alternative to consecutive pooling layers, which lose spatial information, for dense prediction tasks such as semantic segmentation. Li <em>et al.</em> extended this idea to GNNs for point clouds with a <strong>dilated <span class="math inline">\(k\)</span>-NN</strong>: with dilation rate <span class="math inline">\(d\)</span>, it returns <span class="math inline">\(k\)</span> nearest neighbours within the <span class="math inline">\(k\times d\)</span> neighbourhood by skipping every <span class="math inline">\(d\)</span> neighbours. If <span class="math inline">\(u_1,u_2,\dots,u_{kd}\)</span> are the <span class="math inline">\(kd\)</span> nearest neighbours of a point <span class="math inline">\(v\)</span>, sorted by distance, the dilated neighbourhood is</p>
+<p>Yu and Koltun <span class="citation" data-cites="yu2016multi">(<a href="#ref-yu2016multi" role="doc-biblioref">Yu and Koltun 2016</a>)</span> proposed dilated convolutions as an alternative to consecutive pooling layers, which lose spatial information, for dense prediction tasks such as semantic segmentation. Li <em>et al.</em> extended this idea to GNNs for point clouds with a dilated <span class="math inline">\(k\)</span>-NN: with dilation rate <span class="math inline">\(d\)</span>, it returns <span class="math inline">\(k\)</span> nearest neighbours within the <span class="math inline">\(k\times d\)</span> neighbourhood by skipping every <span class="math inline">\(d\)</span> neighbours. If <span class="math inline">\(u_1,u_2,\dots,u_{kd}\)</span> are the <span class="math inline">\(kd\)</span> nearest neighbours of a point <span class="math inline">\(v\)</span>, sorted by distance, the dilated neighbourhood is</p>
 <p><span class="math display">\[
 \mathcal{N}^{(d)}(v)=\{u_1,\,u_{1+d},\,u_{1+2d},\,\dots,\,u_{1+(k-1)d}\},
 \]</span></p>
@@ -1231,13 +1231,13 @@ Figure&nbsp;36: Top: dilated convolution on an image grid, with dilation 1, 2, a
 </section>
 <section id="graph-construction" class="level3" data-number="9.4">
 <h3 data-number="9.4" class="anchored" data-anchor-id="graph-construction"><span class="header-section-number">9.4</span> Graph construction</h3>
-<p>When working with GNNs, the graph is either given by the problem or constructed. DeepGCNs construct it: they use a dilated <span class="math inline">\(k\)</span>-NN to <strong>rebuild the graph after each layer</strong>. For the input of the first layer, distances are measured in the 3D coordinate space; for the later layers, they are measured in the <strong>feature space</strong>, so points that are far apart in space but have similar features can become neighbours. Such graphs, recomputed from the features, are called <strong>dynamic graphs</strong> <span class="citation" data-cites="wang2019dynamic">(<a href="#ref-wang2019dynamic" role="doc-biblioref">Wang et al. 2019</a>)</span>.</p>
+<p>When working with GNNs, the graph is either given by the problem or constructed. DeepGCNs construct it: they use a dilated <span class="math inline">\(k\)</span>-NN to rebuild the graph after each layer. For the input of the first layer, distances are measured in the 3D coordinate space; for the later layers, they are measured in the feature space, so points that are far apart in space but have similar features can become neighbours. Such graphs, recomputed from the features, are called dynamic graphs <span class="citation" data-cites="wang2019dynamic">(<a href="#ref-wang2019dynamic" role="doc-biblioref">Wang et al. 2019</a>)</span>.</p>
 <div class="note-part"><span>Part V</span>Transformers for point clouds</div>
 </section>
 </section>
 <section id="transformers-for-point-clouds" class="level2" data-number="10">
 <h2 data-number="10" class="anchored" data-anchor-id="transformers-for-point-clouds"><span class="header-section-number">10</span> Transformers for point clouds</h2>
-<p>Transformers on point clouds are straightforward once self-attention is understood (<a href="../../teaching/deep-learning-for-computer-vision/lecture-01.html#self-attention-query-key-value">Lecture 1</a>). Roughly, we embed the <span class="math inline">\(n\)</span> points into <span class="math inline">\(n\)</span> tokens and apply self-attention, with the usual additions: positional encodings, normalization, and so on <span class="citation" data-cites="lu2022transformers">(<a href="#ref-lu2022transformers" role="doc-biblioref">Lu et al. 2022</a>)</span>. This self-attention can be read as a graph attention on a <strong>fully connected graph</strong> formed by the points.</p>
+<p>Transformers on point clouds are straightforward once self-attention is understood (<a href="../../teaching/deep-learning-for-computer-vision/lecture-01.html#self-attention-query-key-value">Lecture 1</a>). Roughly, we embed the <span class="math inline">\(n\)</span> points into <span class="math inline">\(n\)</span> tokens and apply self-attention, with the usual additions: positional encodings, normalization, and so on <span class="citation" data-cites="lu2022transformers">(<a href="#ref-lu2022transformers" role="doc-biblioref">Lu et al. 2022</a>)</span>. This self-attention can be read as a graph attention on a fully connected graph formed by the points.</p>
 <section id="attention-on-sets" class="level3" data-number="10.1">
 <h3 data-number="10.1" class="anchored" data-anchor-id="attention-on-sets"><span class="header-section-number">10.1</span> Attention on sets</h3>
 <p>Assume <span class="math inline">\(\mathbf{P}\in\mathbb{R}^{n\times3}\)</span> holds only the 3D coordinates; sometimes <span class="math inline">\(\mathbf{P}\in\mathbb{R}^{n\times6}\)</span> also holds a normal vector per point. The transformer proceeds in four steps (<a href="#fig-point-transformer" class="quarto-xref">Figure&nbsp;37</a>).</p>
@@ -1292,7 +1292,7 @@ Figure&nbsp;38: Self-attention as a graph: every token attends to every token, i
 <li>The set of tokens <span class="math inline">\(\mathbf{E}\)</span> plays the role of the node features <span class="math inline">\(\mathbf{X}\)</span> of a graph.</li>
 <li>The product <span class="math inline">\(\mathbf{Q}\mathbf{K}^\top\)</span> computes inner products between every pair of tokens.</li>
 <li><span class="math inline">\(\mathbf{A}_t\)</span> therefore holds the attention coefficients <span class="math inline">\(\alpha_{i,j}=\mathbf{A}_t(i,j)\)</span> between every pair of points.</li>
-<li>This is a <strong>directed, fully connected graph with self-loops</strong>: every token attends to every token in both directions, with <span class="math inline">\(\alpha_{i,j}\neq\alpha_{j,i}\)</span> in general, and to itself.</li>
+<li>This is a directed, fully connected graph with self-loops: every token attends to every token in both directions, with <span class="math inline">\(\alpha_{i,j}\neq\alpha_{j,i}\)</span> in general, and to itself.</li>
 <li>The product <span class="math inline">\(\mathbf{A}_t\mathbf{V}\)</span> is then one diffusion step of <span class="math inline">\(\mathbf{V}\)</span> with the shift operator <span class="math inline">\(\mathbf{A}_t\)</span> — the <span class="math inline">\(k=1\)</span> term of <a href="#eq-graph-filter" class="quarto-xref">Equation&nbsp;4</a>, on a graph learned from the data.</li>
 </ul>
 </section>
@@ -1303,7 +1303,7 @@ Figure&nbsp;38: Self-attention as a graph: every token attends to every token, i
 <p><strong>Worked example — Attention on a large point cloud</strong></p>
 <p>For <span class="math inline">\(n=10^5\)</span> points, <span class="math inline">\(\mathbf{A}_t\)</span> has <span class="math inline">\(n^2=10^{10}\)</span> entries. At 4 bytes per entry, one attention map takes <span class="math inline">\(40\)</span> GB — for a single head of a single layer. A <span class="math inline">\(k\)</span>-NN graph with <span class="math inline">\(k=16\)</span> on the same cloud has only <span class="math inline">\(kn=1.6\times10^{6}\)</span> edges.</p>
 </div>
-<p>Transformers can therefore be used <strong>locally</strong> on point clouds, restricting attention to neighbourhoods, but a pure transformer architecture with global attention is not feasible for large-scale point clouds.</p>
+<p>Transformers can therefore be used locally on point clouds, restricting attention to neighbourhoods, but a pure transformer architecture with global attention is not feasible for large-scale point clouds.</p>
 </section>
 </section>
 <section id="tools" class="level2" data-number="11">
@@ -1311,18 +1311,18 @@ Figure&nbsp;38: Self-attention as a graph: every token attends to every token, i
 <section id="libraries" class="level3" data-number="11.1">
 <h3 data-number="11.1" class="anchored" data-anchor-id="libraries"><span class="header-section-number">11.1</span> Libraries</h3>
 <ul>
-<li><strong><a href="https://www.open3d.org/">Open3D</a></strong> <span class="citation" data-cites="zhou2018open3d">(<a href="#ref-zhou2018open3d" role="doc-biblioref">Zhou et al. 2018</a>)</span> is an open-source library for rapid development of software that deals with 3D data. Its front end exposes a set of carefully selected data structures and algorithms in both C++ and Python.</li>
-<li>The <strong><a href="https://pointclouds.org/">Point Cloud Library</a></strong> (PCL) <span class="citation" data-cites="rusu2011pcl">(<a href="#ref-rusu2011pcl" role="doc-biblioref">Rusu and Cousins 2011</a>)</span> is a large-scale, open project for point-cloud processing, with numerous algorithms for filtering, feature estimation, surface reconstruction, registration, model fitting, and segmentation.</li>
-<li><strong><a href="https://pytorch-geometric.readthedocs.io/">PyTorch Geometric</a></strong> (PyG) <span class="citation" data-cites="fey2019fast">(<a href="#ref-fey2019fast" role="doc-biblioref">Fey and Lenssen 2019</a>)</span> is a library built on PyTorch to write and train GNNs for a wide range of applications with structured data.</li>
+<li><a href="https://www.open3d.org/">Open3D</a> <span class="citation" data-cites="zhou2018open3d">(<a href="#ref-zhou2018open3d" role="doc-biblioref">Zhou et al. 2018</a>)</span> is an open-source library for rapid development of software that deals with 3D data. Its front end exposes a set of carefully selected data structures and algorithms in both C++ and Python.</li>
+<li>The <a href="https://pointclouds.org/">Point Cloud Library</a> (PCL) <span class="citation" data-cites="rusu2011pcl">(<a href="#ref-rusu2011pcl" role="doc-biblioref">Rusu and Cousins 2011</a>)</span> is a large-scale, open project for point-cloud processing, with numerous algorithms for filtering, feature estimation, surface reconstruction, registration, model fitting, and segmentation.</li>
+<li><a href="https://pytorch-geometric.readthedocs.io/">PyTorch Geometric</a> (PyG) <span class="citation" data-cites="fey2019fast">(<a href="#ref-fey2019fast" role="doc-biblioref">Fey and Lenssen 2019</a>)</span> is a library built on PyTorch to write and train GNNs for a wide range of applications with structured data.</li>
 </ul>
 </section>
 <section id="datasets" class="level3" data-number="11.2">
 <h3 data-number="11.2" class="anchored" data-anchor-id="datasets"><span class="header-section-number">11.2</span> Datasets</h3>
 <ul>
-<li><strong><a href="https://www.cvlibs.net/datasets/kitti/">KITTI Vision Benchmark Suite</a></strong> <span class="citation" data-cites="geiger2012kitti">(<a href="#ref-geiger2012kitti" role="doc-biblioref">Geiger et al. 2012</a>)</span>: autonomous driving, with point clouds from Velodyne Lidar sensors in various urban driving scenarios.</li>
-<li><strong><a href="https://graphics.stanford.edu/data/3Dscanrep/">Stanford 3D Scanning Repository</a></strong>: 3D models and point clouds captured with different scanning technologies — the source of the bunny in this note.</li>
-<li><strong><a href="https://shapenet.org/">ShapeNet</a></strong> <span class="citation" data-cites="chang2015shapenet">(<a href="#ref-chang2015shapenet" role="doc-biblioref">Chang et al. 2015</a>)</span>: a large-scale dataset of 3D CAD models covering a wide range of object categories, with point clouds and meshes.</li>
-<li><strong><a href="https://www.semantic3d.net/">Semantic3D</a></strong> <span class="citation" data-cites="hackel2017semantic3d">(<a href="#ref-hackel2017semantic3d" role="doc-biblioref">Hackel et al. 2017</a>)</span>: a large-scale dataset for semantic segmentation of outdoor point clouds, with annotated classes.</li>
+<li><a href="https://www.cvlibs.net/datasets/kitti/">KITTI Vision Benchmark Suite</a> <span class="citation" data-cites="geiger2012kitti">(<a href="#ref-geiger2012kitti" role="doc-biblioref">Geiger et al. 2012</a>)</span>: autonomous driving, with point clouds from Velodyne Lidar sensors in various urban driving scenarios.</li>
+<li><a href="https://graphics.stanford.edu/data/3Dscanrep/">Stanford 3D Scanning Repository</a>: 3D models and point clouds captured with different scanning technologies — the source of the bunny in this note.</li>
+<li><a href="https://shapenet.org/">ShapeNet</a> <span class="citation" data-cites="chang2015shapenet">(<a href="#ref-chang2015shapenet" role="doc-biblioref">Chang et al. 2015</a>)</span>: a large-scale dataset of 3D CAD models covering a wide range of object categories, with point clouds and meshes.</li>
+<li><a href="https://www.semantic3d.net/">Semantic3D</a> <span class="citation" data-cites="hackel2017semantic3d">(<a href="#ref-hackel2017semantic3d" role="doc-biblioref">Hackel et al. 2017</a>)</span>: a large-scale dataset for semantic segmentation of outdoor point clouds, with annotated classes.</li>
 </ul>
 </section>
 <section id="example-sampling-and-visualizing-a-point-cloud" class="level3" data-number="11.3">
@@ -1361,7 +1361,7 @@ Figure&nbsp;39: The sampled Semantic3D scan displayed by Open3D.
 </figure>
 </div>
 </div>
-<p><code>np.random.randint</code> samples indices <strong>with replacement</strong>, so some points can appear twice; <code>np.random.choice(data.shape[0], size=1000000, replace=False)</code> samples without replacement.</p>
+<p><code>np.random.randint</code> samples indices with replacement, so some points can appear twice; <code>np.random.choice(data.shape[0], size=1000000, replace=False)</code> samples without replacement.</p>
 </section>
 <section id="example-a-gcn-with-pytorch-geometric" class="level3" data-number="11.4">
 <h3 data-number="11.4" class="anchored" data-anchor-id="example-a-gcn-with-pytorch-geometric"><span class="header-section-number">11.4</span> Example: a GCN with PyTorch Geometric</h3>
@@ -1397,15 +1397,15 @@ Figure&nbsp;39: The sampled Semantic3D scan displayed by Open3D.
 <section id="main-takeaways" class="level2" data-number="12">
 <h2 data-number="12" class="anchored" data-anchor-id="main-takeaways"><span class="header-section-number">12</span> Main takeaways</h2>
 <ol type="1">
-<li><strong>3D data comes in many representations:</strong> multi-view images, depth maps, voxels, meshes, and point clouds. Point clouds are among the simplest and cheapest to acquire, but they are harder to process than regular grids such as images.</li>
-<li><strong>Point clouds have a wide range of applications:</strong> computer-aided design, animation, biomedical imaging, mapping, and autonomous driving, among others.</li>
-<li><strong>Point clouds raise specific challenges:</strong> large scale, no grid, permutation invariance, sparsity, variable density, acquisition artifacts, and occlusions.</li>
-<li><strong>3D data can be acquired in many ways:</strong> Lidar, structured-light scanning, stereophotogrammetry, and more. Event cameras also produce point-cloud-like data, where the third axis is time.</li>
-<li><strong>Preprocessing matters:</strong> sampling (such as farthest point sampling), cleaning, and compression are research problems in themselves.</li>
-<li><strong>Many families of methods exist:</strong> handcrafted, image-based, voxel-based, set-based, and graph-based; foundation models now appear for point clouds too, for example by distilling 2D vision foundation models.</li>
-<li><strong>PointNet (2017) is a foundational work:</strong> shared per-point MLPs followed by a symmetric max pooling make it permutation invariant, scalable, and robust to missing points — but blind to local structure.</li>
-<li><strong>GNNs capture local structure</strong> with message passing on a graph built from the points; DeepGCNs make them deep with residual connections, dilated <span class="math inline">\(k\)</span>-NN, and dynamic graphs.</li>
-<li><strong>Transformers are the state of the art but scale as <span class="math inline">\(\mathcal{O}(n^2)\)</span>:</strong> self-attention is message passing on a fully connected, learned graph, so on large clouds it must be applied locally.</li>
+<li>3D data comes in many representations: multi-view images, depth maps, voxels, meshes, and point clouds. Point clouds are among the simplest and cheapest to acquire, but they are harder to process than regular grids such as images.</li>
+<li>Point clouds have a wide range of applications: computer-aided design, animation, biomedical imaging, mapping, and autonomous driving, among others.</li>
+<li>Point clouds raise specific challenges: large scale, no grid, permutation invariance, sparsity, variable density, acquisition artifacts, and occlusions.</li>
+<li>3D data can be acquired in many ways: Lidar, structured-light scanning, stereophotogrammetry, and more. Event cameras also produce point-cloud-like data, where the third axis is time.</li>
+<li>Preprocessing matters: sampling (such as farthest point sampling), cleaning, and compression are research problems in themselves.</li>
+<li>Many families of methods exist: handcrafted, image-based, voxel-based, set-based, and graph-based; foundation models now appear for point clouds too, for example by distilling 2D vision foundation models.</li>
+<li>PointNet (2017) is a foundational work: shared per-point MLPs followed by a symmetric max pooling make it permutation invariant, scalable, and robust to missing points — but blind to local structure.</li>
+<li>GNNs capture local structure with message passing on a graph built from the points; DeepGCNs make them deep with residual connections, dilated <span class="math inline">\(k\)</span>-NN, and dynamic graphs.</li>
+<li>Transformers are the state of the art but scale as <span class="math inline">\(\mathcal{O}(n^2)\)</span>: self-attention is message passing on a fully connected, learned graph, so on large clouds it must be applied locally.</li>
 </ol>
 </section>
 <section id="exercises" class="level2" data-number="13">
