@@ -199,7 +199,7 @@ $$
 e_k=(x_k,\,y_k,\,t_k,\,p_k),
 $$
 
-where $(x_k,y_k)$ is the pixel position of event $k$, $t_k$ its timestamp, and $p_k\in\{-1,+1\}$ its polarity, which says whether the brightness went up or down. A pixel emits an event when the change of its log-brightness since its last event exceeds a threshold. Events are captured at microsecond timescales; two animations show the idea: [animation 1](https://dioramslam.com/wp-content/uploads/2022/04/event-based-cameras-2.gif) and [animation 2](https://dioramslam.com/wp-content/uploads/2022/04/event-based-cameras-3.gif).
+where $(x_k,y_k)$ is the pixel position of event $k$, $t_k$ its timestamp, and $p_k\in\{-1,+1\}$ its polarity, which says whether the brightness went up or down. A pixel emits an event when the change of its log-brightness since its last event exceeds a threshold. Events are captured at microsecond timescales; two animations show the idea: [animation 1](../../assets/figures/dl4cv/l04-event-camera-animation-1.gif) (only informative pixels are provided) and [animation 2](../../assets/figures/dl4cv/l04-event-camera-animation-2.gif) (high-speed measurement and low latency).
 
 ::: {.figure-panel}
 ![Events in $(x,y,t)$: a moving ring leaves a trail of events, and the third axis is time, not depth.](../../assets/figures/dl4cv/l04-event-output.webp){#fig-event-output fig-alt="A 3D box with X, Y, and time axes containing a blue, green, and red ring of points moving along the time axis"}
