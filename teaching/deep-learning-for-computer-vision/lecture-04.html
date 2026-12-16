@@ -102,7 +102,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-75a7b0e77bdc5b6cb7232d52a1276a0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-f929ed368d1a06fd5fbf5f513cae5962.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -337,11 +337,9 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#what-is-a-graph" id="toc-what-is-a-graph" class="nav-link" data-scroll-target="#what-is-a-graph"><span class="header-section-number">8.1</span> What is a graph?</a></li>
   <li><a href="#basic-definitions" id="toc-basic-definitions" class="nav-link" data-scroll-target="#basic-definitions"><span class="header-section-number">8.2</span> Basic definitions</a></li>
-  <li><a href="#convolutions-on-graphs" id="toc-convolutions-on-graphs" class="nav-link" data-scroll-target="#convolutions-on-graphs"><span class="header-section-number">8.3</span> Convolutions on graphs</a></li>
-  <li><a href="#graph-neural-networks" id="toc-graph-neural-networks" class="nav-link" data-scroll-target="#graph-neural-networks"><span class="header-section-number">8.4</span> Graph neural networks</a></li>
-  <li><a href="#graph-convolutional-network-gcn" id="toc-graph-convolutional-network-gcn" class="nav-link" data-scroll-target="#graph-convolutional-network-gcn"><span class="header-section-number">8.5</span> Graph Convolutional Network (GCN)</a></li>
-  <li><a href="#the-message-passing-framework" id="toc-the-message-passing-framework" class="nav-link" data-scroll-target="#the-message-passing-framework"><span class="header-section-number">8.6</span> The message-passing framework</a></li>
-  <li><a href="#what-can-we-do-with-the-outputs-of-a-gnn" id="toc-what-can-we-do-with-the-outputs-of-a-gnn" class="nav-link" data-scroll-target="#what-can-we-do-with-the-outputs-of-a-gnn"><span class="header-section-number">8.7</span> What can we do with the outputs of a GNN?</a></li>
+  <li><a href="#graph-convolutional-network-gcn" id="toc-graph-convolutional-network-gcn" class="nav-link" data-scroll-target="#graph-convolutional-network-gcn"><span class="header-section-number">8.3</span> Graph Convolutional Network (GCN)</a></li>
+  <li><a href="#the-message-passing-framework" id="toc-the-message-passing-framework" class="nav-link" data-scroll-target="#the-message-passing-framework"><span class="header-section-number">8.4</span> The message-passing framework</a></li>
+  <li><a href="#what-can-we-do-with-the-outputs-of-a-gnn" id="toc-what-can-we-do-with-the-outputs-of-a-gnn" class="nav-link" data-scroll-target="#what-can-we-do-with-the-outputs-of-a-gnn"><span class="header-section-number">8.5</span> What can we do with the outputs of a GNN?</a></li>
   </ul></li>
   <li><a href="#deepgcns-for-point-clouds" id="toc-deepgcns-for-point-clouds" class="nav-link" data-scroll-target="#deepgcns-for-point-clouds"><span class="header-section-number">9</span> DeepGCNs for point clouds</a>
   <ul class="collapse">
@@ -412,7 +410,7 @@ window.Quarto = {
   <div class="eyebrow">APM 5DA12 TP · Deep Learning for Computer Vision</div>
   <h1>Deep learning for 3D</h1>
   <p>Lecture 4 · Jhony H. Giraldo · Télécom Paris, Institut Polytechnique de Paris</p>
-  <div class="lecture-meta"><span>Lecture: 18 December 2026</span><span>Web note: 14 December 2026</span><span>Click any figure to enlarge it</span></div>
+  <div class="lecture-meta"><span>Lecture: 18 December 2026</span><span>Web note: 16 December 2026</span><span>Click any figure to enlarge it</span></div>
   <div class="button-row">
     <a class="button-link primary" href="../../assets/pdf/DL4CV-Lecture-04-Deep-Learning-on-Point-Clouds.pdf">Download the original slides</a>
     <a class="button-link secondary" href="../../teaching/deep-learning-for-computer-vision/index.html">Back to the course</a>
@@ -428,7 +426,7 @@ window.Quarto = {
   <li>explain how Lidar, structured light, stereo, and event cameras produce point clouds;</li>
   <li>run farthest point sampling by hand and estimate the memory of a point-cloud stream;</li>
   <li>write the PointNet forward pass and explain why it is invariant to the order of the points;</li>
-  <li>define a graph, its adjacency, degree, and Laplacian matrices, and a graph convolution;</li>
+  <li>define a graph and its adjacency, degree, and Laplacian matrices;</li>
   <li>write a GCN layer and the message-passing update, and use GNN outputs for node, graph, and link tasks;</li>
   <li>explain residual connections, dilated k-NN, and dynamic graphs in DeepGCNs;</li>
   <li>describe self-attention on a point set as a graph, and explain why its cost limits transformers on large clouds.</li>
@@ -1051,64 +1049,21 @@ Figure&nbsp;28: A directed graph with four nodes. Edges with two arrowheads go b
 \]</span></p>
 <p>where row <span class="math inline">\(i\)</span> lists the edges leaving node <span class="math inline">\(i\)</span>: node 1 points to nodes 2 and 3, node 3 points only to node 2, and so on. The matrix is not symmetric because the graph is directed.</p>
 </section>
-<section id="convolutions-on-graphs" class="level3" data-number="8.3">
-<h3 data-number="8.3" class="anchored" data-anchor-id="convolutions-on-graphs"><span class="header-section-number">8.3</span> Convolutions on graphs</h3>
-<div class="figure-panel">
-<div id="fig-graph-convolution" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A random geometric graph of purple nodes with a connected region of red nodes in the centre">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-graph-convolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../assets/figures/dl4cv/l04-graph-convolution.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-29" title="Figure&nbsp;29: An impulse at one node spreads one hop for each power of \mathbf{S}. Red: the nodes where \mathbf{S}^3\mathbf{x}\neq\mathbf{0} after three steps."><img src="../../assets/figures/dl4cv/l04-graph-convolution.webp" class="img-fluid figure-img" alt="A random geometric graph of purple nodes with a connected region of red nodes in the centre"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-graph-convolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;29: An impulse at one node spreads one hop for each power of <span class="math inline">\(\mathbf{S}\)</span>. Red: the nodes where <span class="math inline">\(\mathbf{S}^3\mathbf{x}\neq\mathbf{0}\)</span> after three steps.
-</figcaption>
-</figure>
-</div>
-</div>
-<p>For graph signals, a graph convolution is a polynomial in a matrix representation of the graph:</p>
-<p><span id="eq-graph-filter"><span class="math display">\[
-\mathbf{z}=h_0\mathbf{S}^0\mathbf{x}+h_1\mathbf{S}^1\mathbf{x}+h_2\mathbf{S}^2\mathbf{x}+\dots=\sum_{k=0}^{\infty}h_k\mathbf{S}^k\mathbf{x},
-\tag{4}\]</span></span></p>
-<p>where <span class="math inline">\(\mathbf{x}\in\mathbb{R}^N\)</span> is the input graph signal, <span class="math inline">\(\mathbf{S}\)</span> is the graph shift operator, <span class="math inline">\(\mathbf{S}^0=\mathbf{I}\)</span>, <span class="math inline">\(h_k\)</span> is the <span class="math inline">\(k\)</span>th filter coefficient, and <span class="math inline">\(\mathbf{z}\in\mathbb{R}^N\)</span> is the output signal. In practice the sum stops after <span class="math inline">\(K\)</span> terms. Each multiplication by <span class="math inline">\(\mathbf{S}\)</span> combines every node’s value with those of its neighbours, so <span class="math inline">\(\mathbf{S}^k\mathbf{x}\)</span> gathers information from up to <span class="math inline">\(k\)</span> hops away, as <a href="#fig-graph-convolution" class="quarto-xref">Figure&nbsp;29</a> shows for an impulse <span class="math inline">\(\mathbf{x}\)</span>. The coefficients <span class="math inline">\(h_k\)</span> play the role of the weights of a convolution kernel, and the same coefficients are used at every node.</p>
-</section>
-<section id="graph-neural-networks" class="level3" data-number="8.4">
-<h3 data-number="8.4" class="anchored" data-anchor-id="graph-neural-networks"><span class="header-section-number">8.4</span> Graph neural networks</h3>
-<div class="figure-panel">
-<div id="fig-gnn-composite" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two layers in dashed boxes, each a graph filter sum of h k S to the k times x followed by x equals sigma of z, chained to an output x n">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-gnn-composite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../assets/figures/dl4cv/l04-gnn-composite.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-30" title="Figure&nbsp;30: A GNN layer is a graph convolution followed by a pointwise nonlinearity; stacking layers gives \mathbf{x}_n=f(\mathbf{x};\mathbf{S},\boldsymbol{\Theta})."><img src="../../assets/figures/dl4cv/l04-gnn-composite.webp" class="img-fluid figure-img" alt="Two layers in dashed boxes, each a graph filter sum of h k S to the k times x followed by x equals sigma of z, chained to an output x n"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gnn-composite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;30: A GNN layer is a graph convolution followed by a pointwise nonlinearity; stacking layers gives <span class="math inline">\(\mathbf{x}_n=f(\mathbf{x};\mathbf{S},\boldsymbol{\Theta})\)</span>.
-</figcaption>
-</figure>
-</div>
-</div>
-<p>Like a CNN, a GNN is a composition of functions (layers). Each layer is a graph convolution followed by a pointwise nonlinearity:</p>
-<p><span class="math display">\[
-\mathbf{z}_\ell=\sum_{k=0}^{K-1}h_{\ell k}\,\mathbf{S}^k\mathbf{x}_{\ell-1},
-\qquad
-\mathbf{x}_\ell=\sigma(\mathbf{z}_\ell),
-\]</span></p>
-<p>where <span class="math inline">\(\ell\)</span> is the layer index, <span class="math inline">\(\mathbf{x}_0=\mathbf{x}\)</span> is the input signal, <span class="math inline">\(h_{\ell k}\)</span> are the filter coefficients of layer <span class="math inline">\(\ell\)</span>, <span class="math inline">\(K\)</span> is the number of filter taps, <span class="math inline">\(\sigma\)</span> is a nonlinearity such as ReLU, and <span class="math inline">\(\mathbf{x}_\ell\)</span> is the output of layer <span class="math inline">\(\ell\)</span>. After the last layer, the network computes <span class="math inline">\(\mathbf{x}_L=f(\mathbf{x};\mathbf{S},\boldsymbol{\Theta})\)</span>, where <span class="math inline">\(L\)</span> is the number of layers and <span class="math inline">\(\boldsymbol{\Theta}\)</span> collects all the coefficients.</p>
-<p>GNNs recover CNNs as a special case. If <span class="math inline">\(\mathbf{S}\)</span> describes a directed line graph — each node connected to the next — then <span class="math inline">\(\mathbf{S}\mathbf{x}\)</span> shifts the signal by one position, <span class="math inline">\(\sum_k h_k\mathbf{S}^k\mathbf{x}\)</span> is a 1D convolution with kernel <span class="math inline">\((h_0,h_1,\dots)\)</span>, and the GNN becomes a CNN.</p>
-</section>
-<section id="graph-convolutional-network-gcn" class="level3" data-number="8.5">
-<h3 data-number="8.5" class="anchored" data-anchor-id="graph-convolutional-network-gcn"><span class="header-section-number">8.5</span> Graph Convolutional Network (GCN)</h3>
+<section id="graph-convolutional-network-gcn" class="level3" data-number="8.3">
+<h3 data-number="8.3" class="anchored" data-anchor-id="graph-convolutional-network-gcn"><span class="header-section-number">8.3</span> Graph Convolutional Network (GCN)</h3>
 <div class="figure-panel">
 <div id="fig-gcn" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two layers in dashed boxes: the first computes D to the minus one half A D to the minus one half X W zero followed by ReLU, giving H one; the second applies the same propagation with W one followed by softmax, giving H two">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-gcn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../assets/figures/dl4cv/l04-gcn-composite.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-31" title="Figure&nbsp;31: A two-layer GCN for node classification: each layer multiplies the features by the normalized adjacency and a weight matrix, followed by ReLU or softmax [@kipf2017semi]."><img src="../../assets/figures/dl4cv/l04-gcn-composite.webp" class="img-fluid figure-img" alt="Two layers in dashed boxes: the first computes D to the minus one half A D to the minus one half X W zero followed by ReLU, giving H one; the second applies the same propagation with W one followed by softmax, giving H two"></a>
+<a href="../../assets/figures/dl4cv/l04-gcn-composite.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-29" title="Figure&nbsp;29: A two-layer GCN for node classification: each layer multiplies the features by the normalized adjacency and a weight matrix, followed by ReLU or softmax [@kipf2017semi]."><img src="../../assets/figures/dl4cv/l04-gcn-composite.webp" class="img-fluid figure-img" alt="Two layers in dashed boxes: the first computes D to the minus one half A D to the minus one half X W zero followed by ReLU, giving H one; the second applies the same propagation with W one followed by softmax, giving H two"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gcn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;31: A two-layer GCN for node classification: each layer multiplies the features by the normalized adjacency and a weight matrix, followed by ReLU or softmax <span class="citation" data-cites="kipf2017semi">(<a href="#ref-kipf2017semi" role="doc-biblioref">Kipf and Welling 2017</a>)</span>.
+Figure&nbsp;29: A two-layer GCN for node classification: each layer multiplies the features by the normalized adjacency and a weight matrix, followed by ReLU or softmax <span class="citation" data-cites="kipf2017semi">(<a href="#ref-kipf2017semi" role="doc-biblioref">Kipf and Welling 2017</a>)</span>.
 </figcaption>
 </figure>
 </div>
 </div>
-<p>The Graph Convolutional Network (GCN) <span class="citation" data-cites="kipf2017semi">(<a href="#ref-kipf2017semi" role="doc-biblioref">Kipf and Welling 2017</a>)</span> is one of the most widely used GNNs, thanks to its simplicity and computational efficiency. It keeps only the first-order term of <a href="#eq-graph-filter" class="quarto-xref">Equation&nbsp;4</a>, with self-loops added and a symmetric normalization. A two-layer GCN for node classification computes</p>
+<p>The Graph Convolutional Network (GCN) <span class="citation" data-cites="kipf2017semi">(<a href="#ref-kipf2017semi" role="doc-biblioref">Kipf and Welling 2017</a>)</span> is one of the most widely used GNNs, thanks to its simplicity and computational efficiency. Each layer averages every node’s features with those of its neighbours, through the normalized adjacency matrix with self-loops, and then applies a learnable linear map and a nonlinearity. A two-layer GCN for node classification computes</p>
 <p><span class="math display">\[
 \mathbf{H}^{(1)}=\operatorname{ReLU}\!\big(\tilde{\mathbf{D}}^{-1/2}\tilde{\mathbf{A}}\tilde{\mathbf{D}}^{-1/2}\mathbf{X}\mathbf{W}^{(0)}\big),
 \qquad
@@ -1121,16 +1076,16 @@ Figure&nbsp;31: A two-layer GCN for node classification: each layer multiplies t
 \]</span></p>
 <p>where <span class="math inline">\(\mathcal{T}\)</span> is the set of indices of the training nodes, <span class="math inline">\(C\)</span> is the number of classes, <span class="math inline">\(\mathbf{Y}\in\{0,1\}^{N\times C}\)</span> stacks the one-hot classes of the <span class="math inline">\(N\)</span> nodes, and <span class="math inline">\(\hat{\mathbf{Y}}=\mathbf{H}^{(2)}\)</span> holds the predicted probabilities. In PyTorch, <code>torch.nn.CrossEntropyLoss</code> computes this loss (it expects the scores before the softmax). The GCN is then trained with SGD or Adam, for example.</p>
 </section>
-<section id="the-message-passing-framework" class="level3" data-number="8.6">
-<h3 data-number="8.6" class="anchored" data-anchor-id="the-message-passing-framework"><span class="header-section-number">8.6</span> The message-passing framework</h3>
+<section id="the-message-passing-framework" class="level3" data-number="8.4">
+<h3 data-number="8.4" class="anchored" data-anchor-id="the-message-passing-framework"><span class="header-section-number">8.4</span> The message-passing framework</h3>
 <div class="figure-panel">
 <div id="fig-message-passing" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A small graph with a blue node 4 and red neighbours 1, 2, 3, 5, 6, beside the message and update equations">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-message-passing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../assets/figures/dl4cv/l04-message-passing.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-32" title="Figure&nbsp;32: Message passing at node 4: each neighbour j sends a message built from \mathbf{h}_4^{(l)} and \mathbf{h}_j^{(l)}; the messages are summed into \mathbf{m}_4^{(l+1)}, and node 4 updates its state from its old state and the message."><img src="../../assets/figures/dl4cv/l04-message-passing.webp" class="img-fluid figure-img" alt="A small graph with a blue node 4 and red neighbours 1, 2, 3, 5, 6, beside the message and update equations"></a>
+<a href="../../assets/figures/dl4cv/l04-message-passing.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-30" title="Figure&nbsp;30: Message passing at node 4: each neighbour j sends a message built from \mathbf{h}_4^{(l)} and \mathbf{h}_j^{(l)}; the messages are summed into \mathbf{m}_4^{(l+1)}, and node 4 updates its state from its old state and the message."><img src="../../assets/figures/dl4cv/l04-message-passing.webp" class="img-fluid figure-img" alt="A small graph with a blue node 4 and red neighbours 1, 2, 3, 5, 6, beside the message and update equations"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-message-passing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;32: Message passing at node 4: each neighbour <span class="math inline">\(j\)</span> sends a message built from <span class="math inline">\(\mathbf{h}_4^{(l)}\)</span> and <span class="math inline">\(\mathbf{h}_j^{(l)}\)</span>; the messages are summed into <span class="math inline">\(\mathbf{m}_4^{(l+1)}\)</span>, and node 4 updates its state from its old state and the message.
+Figure&nbsp;30: Message passing at node 4: each neighbour <span class="math inline">\(j\)</span> sends a message built from <span class="math inline">\(\mathbf{h}_4^{(l)}\)</span> and <span class="math inline">\(\mathbf{h}_j^{(l)}\)</span>; the messages are summed into <span class="math inline">\(\mathbf{m}_4^{(l+1)}\)</span>, and node 4 updates its state from its old state and the message.
 </figcaption>
 </figure>
 </div>
@@ -1140,19 +1095,19 @@ Figure&nbsp;32: Message passing at node 4: each neighbour <span class="math inli
 \mathbf{m}_i^{(l+1)}=\sum_{j\in\mathcal{N}_i}\mathbf{S}(i,j)\,\psi_l\big(\mathbf{h}_i^{(l)},\mathbf{h}_j^{(l)}\big),
 \qquad
 \mathbf{h}_i^{(l+1)}=\phi_l\big(\mathbf{h}_i^{(l)},\mathbf{m}_i^{(l+1)}\big),
-\tag{5}\]</span></span></p>
+\tag{4}\]</span></span></p>
 <p>where <span class="math inline">\(\mathbf{h}_i^{(l)}\)</span> is the feature (state) of node <span class="math inline">\(i\)</span> at layer <span class="math inline">\(l\)</span>, <span class="math inline">\(\mathcal{N}_i\)</span> is the set of neighbours of node <span class="math inline">\(i\)</span>, <span class="math inline">\(\mathbf{S}(i,j)\)</span> is the weight of the edge between <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, <span class="math inline">\(\psi_l\)</span> is a learnable message function, <span class="math inline">\(\mathbf{m}_i^{(l+1)}\)</span> is the aggregated message, and <span class="math inline">\(\phi_l\)</span> is a learnable update function. Because the sum does not depend on the order of the neighbours, message passing is permutation invariant at each node — exactly what a point cloud requires. The GCN is the case where <span class="math inline">\(\psi_l\)</span> is a linear map of <span class="math inline">\(\mathbf{h}_j^{(l)}\)</span> and <span class="math inline">\(\phi_l\)</span> applies a nonlinearity to the message.</p>
 </section>
-<section id="what-can-we-do-with-the-outputs-of-a-gnn" class="level3" data-number="8.7">
-<h3 data-number="8.7" class="anchored" data-anchor-id="what-can-we-do-with-the-outputs-of-a-gnn"><span class="header-section-number">8.7</span> What can we do with the outputs of a GNN?</h3>
+<section id="what-can-we-do-with-the-outputs-of-a-gnn" class="level3" data-number="8.5">
+<h3 data-number="8.5" class="anchored" data-anchor-id="what-can-we-do-with-the-outputs-of-a-gnn"><span class="header-section-number">8.5</span> What can we do with the outputs of a GNN?</h3>
 <div class="figure-panel">
 <div id="fig-gnn-outputs" class="quarto-float quarto-figure quarto-figure-center anchored" alt="An input graph and its embedding graph after a GNN, with arrows to three boxes: node classification, graph classification with a sum over nodes, and link classification from a pair of nodes">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-gnn-outputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../assets/figures/dl4cv/l04-gnn-outputs.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-33" title="Figure&nbsp;33: A GNN maps the inputs (\mathbf{X},\mathbf{A}) to embeddings (\mathbf{H},\mathbf{A}), which feed node, graph, or link prediction heads."><img src="../../assets/figures/dl4cv/l04-gnn-outputs.webp" class="img-fluid figure-img" alt="An input graph and its embedding graph after a GNN, with arrows to three boxes: node classification, graph classification with a sum over nodes, and link classification from a pair of nodes"></a>
+<a href="../../assets/figures/dl4cv/l04-gnn-outputs.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-31" title="Figure&nbsp;31: A GNN maps the inputs (\mathbf{X},\mathbf{A}) to embeddings (\mathbf{H},\mathbf{A}), which feed node, graph, or link prediction heads."><img src="../../assets/figures/dl4cv/l04-gnn-outputs.webp" class="img-fluid figure-img" alt="An input graph and its embedding graph after a GNN, with arrows to three boxes: node classification, graph classification with a sum over nodes, and link classification from a pair of nodes"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gnn-outputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;33: A GNN maps the inputs <span class="math inline">\((\mathbf{X},\mathbf{A})\)</span> to embeddings <span class="math inline">\((\mathbf{H},\mathbf{A})\)</span>, which feed node, graph, or link prediction heads.
+Figure&nbsp;31: A GNN maps the inputs <span class="math inline">\((\mathbf{X},\mathbf{A})\)</span> to embeddings <span class="math inline">\((\mathbf{H},\mathbf{A})\)</span>, which feed node, graph, or link prediction heads.
 </figcaption>
 </figure>
 </div>
@@ -1175,10 +1130,10 @@ Figure&nbsp;33: A GNN maps the inputs <span class="math inline">\((\mathbf{X},\m
 <div id="fig-residual-block" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two stacked weight layers with a ReLU between them, an identity arrow from the input to an addition node, and the output F of x plus x followed by ReLU">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-residual-block-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../assets/figures/dl4cv/l04-residual-block.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-34" title="Figure&nbsp;34: A residual block: two weight layers compute \mathcal{F}(\mathbf{x}), and the identity path adds the input back [@he2016deep]."><img src="../../assets/figures/dl4cv/l04-residual-block.webp" class="img-fluid figure-img" alt="Two stacked weight layers with a ReLU between them, an identity arrow from the input to an addition node, and the output F of x plus x followed by ReLU"></a>
+<a href="../../assets/figures/dl4cv/l04-residual-block.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-32" title="Figure&nbsp;32: A residual block: two weight layers compute \mathcal{F}(\mathbf{x}), and the identity path adds the input back [@he2016deep]."><img src="../../assets/figures/dl4cv/l04-residual-block.webp" class="img-fluid figure-img" alt="Two stacked weight layers with a ReLU between them, an identity arrow from the input to an addition node, and the output F of x plus x followed by ReLU"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-residual-block-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;34: A residual block: two weight layers compute <span class="math inline">\(\mathcal{F}(\mathbf{x})\)</span>, and the identity path adds the input back <span class="citation" data-cites="he2016deep">(<a href="#ref-he2016deep" role="doc-biblioref">He et al. 2016</a>)</span>.
+Figure&nbsp;32: A residual block: two weight layers compute <span class="math inline">\(\mathcal{F}(\mathbf{x})\)</span>, and the identity path adds the input back <span class="citation" data-cites="he2016deep">(<a href="#ref-he2016deep" role="doc-biblioref">He et al. 2016</a>)</span>.
 </figcaption>
 </figure>
 </div>
@@ -1195,10 +1150,10 @@ Figure&nbsp;34: A residual block: two weight layers compute <span class="math in
 <div id="fig-resgcn" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A vertical stack of ResGCN blocks labelled k equals 16, f equals 64, with dilation d from 1 to 27, connected by curved skip connections to addition nodes">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-resgcn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../assets/figures/dl4cv/l04-resgcn.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-35" title="Figure&nbsp;35: The ResGCN backbone: a stack of GCN blocks with k=16 neighbours and f=64 features, linked by residual connections, with a dilation d that grows with depth [@li2023deepgcns]."><img src="../../assets/figures/dl4cv/l04-resgcn.webp" class="img-fluid figure-img" alt="A vertical stack of ResGCN blocks labelled k equals 16, f equals 64, with dilation d from 1 to 27, connected by curved skip connections to addition nodes"></a>
+<a href="../../assets/figures/dl4cv/l04-resgcn.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-33" title="Figure&nbsp;33: The ResGCN backbone: a stack of GCN blocks with k=16 neighbours and f=64 features, linked by residual connections, with a dilation d that grows with depth [@li2023deepgcns]."><img src="../../assets/figures/dl4cv/l04-resgcn.webp" class="img-fluid figure-img" alt="A vertical stack of ResGCN blocks labelled k equals 16, f equals 64, with dilation d from 1 to 27, connected by curved skip connections to addition nodes"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-resgcn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;35: The ResGCN backbone: a stack of GCN blocks with <span class="math inline">\(k=16\)</span> neighbours and <span class="math inline">\(f=64\)</span> features, linked by residual connections, with a dilation <span class="math inline">\(d\)</span> that grows with depth <span class="citation" data-cites="li2023deepgcns">(<a href="#ref-li2023deepgcns" role="doc-biblioref">Li et al. 2023</a>)</span>.
+Figure&nbsp;33: The ResGCN backbone: a stack of GCN blocks with <span class="math inline">\(k=16\)</span> neighbours and <span class="math inline">\(f=64\)</span> features, linked by residual connections, with a dilation <span class="math inline">\(d\)</span> that grows with depth <span class="citation" data-cites="li2023deepgcns">(<a href="#ref-li2023deepgcns" role="doc-biblioref">Li et al. 2023</a>)</span>.
 </figcaption>
 </figure>
 </div>
@@ -1215,10 +1170,10 @@ Figure&nbsp;35: The ResGCN backbone: a stack of GCN blocks with <span class="mat
 <div id="fig-dilated-knn" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three grids of circles with a red centre and yellow sampled neighbours spreading out with dilation, and three point neighbourhoods with numbered neighbours where the yellow ones skip ranks">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dilated-knn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../assets/figures/dl4cv/l04-dilated-knn.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-36" title="Figure&nbsp;36: Top: dilated convolution on an image grid, with dilation 1, 2, and 4. Bottom: dilated k-NN on a point cloud — with k=4, the red point keeps its neighbours ranked 1,2,3,4 (dilation 1), 1,3,5,7 (dilation 2), or 1,5,9,13 (dilation 4) [@li2023deepgcns]."><img src="../../assets/figures/dl4cv/l04-dilated-knn.webp" class="img-fluid figure-img" alt="Three grids of circles with a red centre and yellow sampled neighbours spreading out with dilation, and three point neighbourhoods with numbered neighbours where the yellow ones skip ranks"></a>
+<a href="../../assets/figures/dl4cv/l04-dilated-knn.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-34" title="Figure&nbsp;34: Top: dilated convolution on an image grid, with dilation 1, 2, and 4. Bottom: dilated k-NN on a point cloud — with k=4, the red point keeps its neighbours ranked 1,2,3,4 (dilation 1), 1,3,5,7 (dilation 2), or 1,5,9,13 (dilation 4) [@li2023deepgcns]."><img src="../../assets/figures/dl4cv/l04-dilated-knn.webp" class="img-fluid figure-img" alt="Three grids of circles with a red centre and yellow sampled neighbours spreading out with dilation, and three point neighbourhoods with numbered neighbours where the yellow ones skip ranks"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dilated-knn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;36: Top: dilated convolution on an image grid, with dilation 1, 2, and 4. Bottom: dilated <span class="math inline">\(k\)</span>-NN on a point cloud — with <span class="math inline">\(k=4\)</span>, the red point keeps its neighbours ranked <span class="math inline">\(1,2,3,4\)</span> (dilation 1), <span class="math inline">\(1,3,5,7\)</span> (dilation 2), or <span class="math inline">\(1,5,9,13\)</span> (dilation 4) <span class="citation" data-cites="li2023deepgcns">(<a href="#ref-li2023deepgcns" role="doc-biblioref">Li et al. 2023</a>)</span>.
+Figure&nbsp;34: Top: dilated convolution on an image grid, with dilation 1, 2, and 4. Bottom: dilated <span class="math inline">\(k\)</span>-NN on a point cloud — with <span class="math inline">\(k=4\)</span>, the red point keeps its neighbours ranked <span class="math inline">\(1,2,3,4\)</span> (dilation 1), <span class="math inline">\(1,3,5,7\)</span> (dilation 2), or <span class="math inline">\(1,5,9,13\)</span> (dilation 4) <span class="citation" data-cites="li2023deepgcns">(<a href="#ref-li2023deepgcns" role="doc-biblioref">Li et al. 2023</a>)</span>.
 </figcaption>
 </figure>
 </div>
@@ -1240,7 +1195,7 @@ Figure&nbsp;36: Top: dilated convolution on an image grid, with dilation 1, 2, a
 <p>Transformers on point clouds are straightforward once self-attention is understood (<a href="../../teaching/deep-learning-for-computer-vision/lecture-01.html#self-attention-query-key-value">Lecture 1</a>). Roughly, we embed the <span class="math inline">\(n\)</span> points into <span class="math inline">\(n\)</span> tokens and apply self-attention, with the usual additions: positional encodings, normalization, and so on <span class="citation" data-cites="lu2022transformers">(<a href="#ref-lu2022transformers" role="doc-biblioref">Lu et al. 2022</a>)</span>. This self-attention can be read as a graph attention on a fully connected graph formed by the points.</p>
 <section id="attention-on-sets" class="level3" data-number="10.1">
 <h3 data-number="10.1" class="anchored" data-anchor-id="attention-on-sets"><span class="header-section-number">10.1</span> Attention on sets</h3>
-<p>Assume <span class="math inline">\(\mathbf{P}\in\mathbb{R}^{n\times3}\)</span> holds only the 3D coordinates; sometimes <span class="math inline">\(\mathbf{P}\in\mathbb{R}^{n\times6}\)</span> also holds a normal vector per point. The transformer proceeds in four steps (<a href="#fig-point-transformer" class="quarto-xref">Figure&nbsp;37</a>).</p>
+<p>Assume <span class="math inline">\(\mathbf{P}\in\mathbb{R}^{n\times3}\)</span> holds only the 3D coordinates; sometimes <span class="math inline">\(\mathbf{P}\in\mathbb{R}^{n\times6}\)</span> also holds a normal vector per point. The transformer proceeds in four steps (<a href="#fig-point-transformer" class="quarto-xref">Figure&nbsp;35</a>).</p>
 <p><strong>1. Embedding.</strong> Encode <span class="math inline">\(\mathbf{P}\)</span> with an MLP or a PointNet-type encoder to get a <span class="math inline">\(C\)</span>-dimensional embedding of each point, <span class="math inline">\(\mathbf{E}\in\mathbb{R}^{n\times C}\)</span>.</p>
 <p><strong>2. Positional encoding.</strong> Depending on the task, add or concatenate positional or learnable encodings to each point. We keep calling the result <span class="math inline">\(\mathbf{E}\)</span> and its width <span class="math inline">\(C\)</span>.</p>
 <p><strong>3. Self-attention.</strong> Project <span class="math inline">\(\mathbf{E}\)</span> into three spaces and compute</p>
@@ -1252,7 +1207,7 @@ Figure&nbsp;36: Top: dilated convolution on an image grid, with dilation 1, 2, a
 \mathbf{A}_t=\operatorname{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{C_E}}\right)\in\mathbb{R}^{n\times n},
 \qquad
 \mathbf{F}=\mathbf{A}_t\mathbf{V}\in\mathbb{R}^{n\times C},
-\tag{6}\]</span></span></p>
+\tag{5}\]</span></span></p>
 <p>where <span class="math inline">\(\mathbf{W}_Q,\mathbf{W}_K\in\mathbb{R}^{C\times C_E}\)</span> and <span class="math inline">\(\mathbf{W}_V\in\mathbb{R}^{C\times C}\)</span> are learnable matrices; <span class="math inline">\(\mathbf{Q}\)</span>, <span class="math inline">\(\mathbf{K}\)</span>, and <span class="math inline">\(\mathbf{V}\)</span> are the query, key, and value matrices; <span class="math inline">\(C_E\)</span> is the query and key dimension; the softmax is applied row by row; <span class="math inline">\(\mathbf{A}_t\)</span> is the attention map; and <span class="math inline">\(\mathbf{F}\)</span> is the new feature map.</p>
 <p><strong>4. Feed-forward network and skip connections.</strong></p>
 <p><span class="math display">\[
@@ -1265,10 +1220,10 @@ Figure&nbsp;36: Top: dilated convolution on an image grid, with dilation 1, 2, a
 <div id="fig-point-transformer" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A bunny point cloud entering an MLP embedding, a positional encoding added, projections to Q, K, and V, a softmax producing an n by n attention map, multiplication with V, and Norm, MLP, and Norm blocks with skip connections, ending in per-point features">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-point-transformer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../assets/figures/dl4cv/l04-point-transformer.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-37" title="Figure&nbsp;37: A transformer block on a point cloud: (1) embedding, (2) positional encoding, (3) self-attention with the n\times n attention map \mathbf{A}_t, (4) normalization, (5) feed-forward MLP, and (6) skip connections. Adapted from @lu2022transformers."><img src="../../assets/figures/dl4cv/l04-point-transformer.webp" class="img-fluid figure-img" alt="A bunny point cloud entering an MLP embedding, a positional encoding added, projections to Q, K, and V, a softmax producing an n by n attention map, multiplication with V, and Norm, MLP, and Norm blocks with skip connections, ending in per-point features"></a>
+<a href="../../assets/figures/dl4cv/l04-point-transformer.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-35" title="Figure&nbsp;35: A transformer block on a point cloud: (1) embedding, (2) positional encoding, (3) self-attention with the n\times n attention map \mathbf{A}_t, (4) normalization, (5) feed-forward MLP, and (6) skip connections. Adapted from @lu2022transformers."><img src="../../assets/figures/dl4cv/l04-point-transformer.webp" class="img-fluid figure-img" alt="A bunny point cloud entering an MLP embedding, a positional encoding added, projections to Q, K, and V, a softmax producing an n by n attention map, multiplication with V, and Norm, MLP, and Norm blocks with skip connections, ending in per-point features"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-point-transformer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;37: A transformer block on a point cloud: (1) embedding, (2) positional encoding, (3) self-attention with the <span class="math inline">\(n\times n\)</span> attention map <span class="math inline">\(\mathbf{A}_t\)</span>, (4) normalization, (5) feed-forward MLP, and (6) skip connections. Adapted from <span class="citation" data-cites="lu2022transformers">Lu et al. (<a href="#ref-lu2022transformers" role="doc-biblioref">2022</a>)</span>.
+Figure&nbsp;35: A transformer block on a point cloud: (1) embedding, (2) positional encoding, (3) self-attention with the <span class="math inline">\(n\times n\)</span> attention map <span class="math inline">\(\mathbf{A}_t\)</span>, (4) normalization, (5) feed-forward MLP, and (6) skip connections. Adapted from <span class="citation" data-cites="lu2022transformers">Lu et al. (<a href="#ref-lu2022transformers" role="doc-biblioref">2022</a>)</span>.
 </figcaption>
 </figure>
 </div>
@@ -1280,10 +1235,10 @@ Figure&nbsp;37: A transformer block on a point cloud: (1) embedding, (2) positio
 <div id="fig-attention-graph" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Five coloured nodes, all connected by arrows in both directions and with self-loops, with bold arrows alpha i j and alpha j i between nodes i and j and a self-loop alpha i i">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-attention-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../assets/figures/dl4cv/l04-attention-graph.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-38" title="Figure&nbsp;38: Self-attention as a graph: every token attends to every token, including itself, with weights \alpha_{i,j} that differ in the two directions."><img src="../../assets/figures/dl4cv/l04-attention-graph.webp" class="img-fluid figure-img" alt="Five coloured nodes, all connected by arrows in both directions and with self-loops, with bold arrows alpha i j and alpha j i between nodes i and j and a self-loop alpha i i"></a>
+<a href="../../assets/figures/dl4cv/l04-attention-graph.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-36" title="Figure&nbsp;36: Self-attention as a graph: every token attends to every token, including itself, with weights \alpha_{i,j} that differ in the two directions."><img src="../../assets/figures/dl4cv/l04-attention-graph.webp" class="img-fluid figure-img" alt="Five coloured nodes, all connected by arrows in both directions and with self-loops, with bold arrows alpha i j and alpha j i between nodes i and j and a self-loop alpha i i"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-attention-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;38: Self-attention as a graph: every token attends to every token, including itself, with weights <span class="math inline">\(\alpha_{i,j}\)</span> that differ in the two directions.
+Figure&nbsp;36: Self-attention as a graph: every token attends to every token, including itself, with weights <span class="math inline">\(\alpha_{i,j}\)</span> that differ in the two directions.
 </figcaption>
 </figure>
 </div>
@@ -1293,7 +1248,7 @@ Figure&nbsp;38: Self-attention as a graph: every token attends to every token, i
 <li>The product <span class="math inline">\(\mathbf{Q}\mathbf{K}^\top\)</span> computes inner products between every pair of tokens.</li>
 <li><span class="math inline">\(\mathbf{A}_t\)</span> therefore holds the attention coefficients <span class="math inline">\(\alpha_{i,j}=\mathbf{A}_t(i,j)\)</span> between every pair of points.</li>
 <li>This is a directed, fully connected graph with self-loops: every token attends to every token in both directions, with <span class="math inline">\(\alpha_{i,j}\neq\alpha_{j,i}\)</span> in general, and to itself.</li>
-<li>The product <span class="math inline">\(\mathbf{A}_t\mathbf{V}\)</span> is then one diffusion step of <span class="math inline">\(\mathbf{V}\)</span> with the shift operator <span class="math inline">\(\mathbf{A}_t\)</span> — the <span class="math inline">\(k=1\)</span> term of <a href="#eq-graph-filter" class="quarto-xref">Equation&nbsp;4</a>, on a graph learned from the data.</li>
+<li>The product <span class="math inline">\(\mathbf{A}_t\mathbf{V}\)</span> is then one diffusion step of <span class="math inline">\(\mathbf{V}\)</span> with the shift operator <span class="math inline">\(\mathbf{A}_t\)</span>: a message-passing step (<a href="#eq-mpnn" class="quarto-xref">Equation&nbsp;4</a>) on a graph learned from the data.</li>
 </ul>
 </section>
 <section id="limitations" class="level3" data-number="10.3">
@@ -1353,10 +1308,10 @@ Figure&nbsp;38: Self-attention as a graph: every token attends to every token, i
 <div id="fig-open3d" class="quarto-float quarto-figure quarto-figure-center anchored" alt="An Open3D window showing a coloured point cloud of a village with a church tower, seen from above">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-open3d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../../assets/figures/dl4cv/l04-open3d-example.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-39" title="Figure&nbsp;39: The sampled Semantic3D scan displayed by Open3D."><img src="../../assets/figures/dl4cv/l04-open3d-example.webp" class="img-fluid figure-img" alt="An Open3D window showing a coloured point cloud of a village with a church tower, seen from above"></a>
+<a href="../../assets/figures/dl4cv/l04-open3d-example.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-37" title="Figure&nbsp;37: The sampled Semantic3D scan displayed by Open3D."><img src="../../assets/figures/dl4cv/l04-open3d-example.webp" class="img-fluid figure-img" alt="An Open3D window showing a coloured point cloud of a village with a church tower, seen from above"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-open3d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;39: The sampled Semantic3D scan displayed by Open3D.
+Figure&nbsp;37: The sampled Semantic3D scan displayed by Open3D.
 </figcaption>
 </figure>
 </div>
@@ -1424,7 +1379,7 @@ Figure&nbsp;39: The sampled Semantic3D scan displayed by Open3D.
 </section>
 <section id="exercise-4-graph-matrices" class="level3" data-number="13.4">
 <h3 data-number="13.4" class="anchored" data-anchor-id="exercise-4-graph-matrices"><span class="header-section-number">13.4</span> Exercise 4 — Graph matrices</h3>
-<p>For the graph of <a href="#fig-adjacency" class="quarto-xref">Figure&nbsp;28</a>, compute the degree matrix <span class="math inline">\(\mathbf{D}\)</span> and the Laplacian <span class="math inline">\(\mathbf{L}=\mathbf{D}-\mathbf{A}\)</span>. For the impulse <span class="math inline">\(\mathbf{x}=[1,0,0,0]^\top\)</span>, compute <span class="math inline">\(\mathbf{A}\mathbf{x}\)</span> and <span class="math inline">\(\mathbf{A}^2\mathbf{x}\)</span>, and explain which nodes are nonzero after each step.</p>
+<p>For the graph of <a href="#fig-adjacency" class="quarto-xref">Figure&nbsp;28</a>, compute the degree matrix <span class="math inline">\(\mathbf{D}\)</span> and the Laplacian <span class="math inline">\(\mathbf{L}=\mathbf{D}-\mathbf{A}\)</span>. Then compute the matrices <span class="math inline">\(\tilde{\mathbf{A}}=\mathbf{A}+\mathbf{I}\)</span> and <span class="math inline">\(\tilde{\mathbf{D}}=\operatorname{diag}(\tilde{\mathbf{A}}\mathbf{1})\)</span> used by a GCN layer. With the node features <span class="math inline">\(\mathbf{X}=[1,0,0,0]^\top\)</span>, which nodes have a nonzero entry in <span class="math inline">\(\tilde{\mathbf{A}}\mathbf{X}\)</span>, and why?</p>
 </section>
 <section id="exercise-5-dilated-neighbourhoods-and-attention-cost" class="level3" data-number="13.5">
 <h3 data-number="13.5" class="anchored" data-anchor-id="exercise-5-dilated-neighbourhoods-and-attention-cost"><span class="header-section-number">13.5</span> Exercise 5 — Dilated neighbourhoods and attention cost</h3>
