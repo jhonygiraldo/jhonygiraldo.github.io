@@ -21,7 +21,7 @@ format:
   <div class="eyebrow">APM 5DA12 TP · Deep Learning for Computer Vision</div>
   <h1>Deep learning for 3D</h1>
   <p>Lecture 4 · Jhony H. Giraldo · Télécom Paris, Institut Polytechnique de Paris</p>
-  <div class="lecture-meta"><span>Lecture: 18 December 2026</span><span>Web note: 14 December 2026</span><span>Click any figure to enlarge it</span></div>
+  <div class="lecture-meta"><span>Lecture: 18 December 2026</span><span>Web note: 16 December 2026</span><span>Click any figure to enlarge it</span></div>
   <div class="button-row">
     <a class="button-link primary" href="/assets/pdf/DL4CV-Lecture-04-Deep-Learning-on-Point-Clouds.pdf">Download the original slides</a>
     <a class="button-link secondary" href="/teaching/deep-learning-for-computer-vision/index.qmd">Back to the course</a>
@@ -43,7 +43,7 @@ After studying this note, you should be able to:
   <li>explain how Lidar, structured light, stereo, and event cameras produce point clouds;</li>
   <li>run farthest point sampling by hand and estimate the memory of a point-cloud stream;</li>
   <li>write the PointNet forward pass and explain why it is invariant to the order of the points;</li>
-  <li>define a graph, its adjacency, degree, and Laplacian matrices, and a graph convolution;</li>
+  <li>define a graph and its adjacency, degree, and Laplacian matrices;</li>
   <li>write a GCN layer and the message-passing update, and use GNN outputs for node, graph, and link tasks;</li>
   <li>explain residual connections, dilated k-NN, and dynamic graphs in DeepGCNs;</li>
   <li>describe self-attention on a point set as a graph, and explain why its cost limits transformers on large clouds.</li>
@@ -490,45 +490,13 @@ $$
 
 where row $i$ lists the edges leaving node $i$: node 1 points to nodes 2 and 3, node 3 points only to node 2, and so on. The matrix is not symmetric because the graph is directed.
 
-### Convolutions on graphs
-
-::: {.figure-panel}
-![An impulse at one node spreads one hop for each power of $\mathbf{S}$. Red: the nodes where $\mathbf{S}^3\mathbf{x}\neq\mathbf{0}$ after three steps.](../../assets/figures/dl4cv/l04-graph-convolution.webp){#fig-graph-convolution fig-alt="A random geometric graph of purple nodes with a connected region of red nodes in the centre"}
-:::
-
-For graph signals, a graph convolution is a polynomial in a matrix representation of the graph:
-
-$$
-\mathbf{z}=h_0\mathbf{S}^0\mathbf{x}+h_1\mathbf{S}^1\mathbf{x}+h_2\mathbf{S}^2\mathbf{x}+\dots=\sum_{k=0}^{\infty}h_k\mathbf{S}^k\mathbf{x},
-$$ {#eq-graph-filter}
-
-where $\mathbf{x}\in\mathbb{R}^N$ is the input graph signal, $\mathbf{S}$ is the graph shift operator, $\mathbf{S}^0=\mathbf{I}$, $h_k$ is the $k$th filter coefficient, and $\mathbf{z}\in\mathbb{R}^N$ is the output signal. In practice the sum stops after $K$ terms. Each multiplication by $\mathbf{S}$ combines every node's value with those of its neighbours, so $\mathbf{S}^k\mathbf{x}$ gathers information from up to $k$ hops away, as @fig-graph-convolution shows for an impulse $\mathbf{x}$. The coefficients $h_k$ play the role of the weights of a convolution kernel, and the same coefficients are used at every node.
-
-### Graph neural networks
-
-::: {.figure-panel}
-![A GNN layer is a graph convolution followed by a pointwise nonlinearity; stacking layers gives $\mathbf{x}_n=f(\mathbf{x};\mathbf{S},\boldsymbol{\Theta})$.](../../assets/figures/dl4cv/l04-gnn-composite.webp){#fig-gnn-composite fig-alt="Two layers in dashed boxes, each a graph filter sum of h k S to the k times x followed by x equals sigma of z, chained to an output x n"}
-:::
-
-Like a CNN, a GNN is a composition of functions (layers). Each layer is a graph convolution followed by a pointwise nonlinearity:
-
-$$
-\mathbf{z}_\ell=\sum_{k=0}^{K-1}h_{\ell k}\,\mathbf{S}^k\mathbf{x}_{\ell-1},
-\qquad
-\mathbf{x}_\ell=\sigma(\mathbf{z}_\ell),
-$$
-
-where $\ell$ is the layer index, $\mathbf{x}_0=\mathbf{x}$ is the input signal, $h_{\ell k}$ are the filter coefficients of layer $\ell$, $K$ is the number of filter taps, $\sigma$ is a nonlinearity such as ReLU, and $\mathbf{x}_\ell$ is the output of layer $\ell$. After the last layer, the network computes $\mathbf{x}_L=f(\mathbf{x};\mathbf{S},\boldsymbol{\Theta})$, where $L$ is the number of layers and $\boldsymbol{\Theta}$ collects all the coefficients.
-
-GNNs recover CNNs as a special case. If $\mathbf{S}$ describes a directed line graph — each node connected to the next — then $\mathbf{S}\mathbf{x}$ shifts the signal by one position, $\sum_k h_k\mathbf{S}^k\mathbf{x}$ is a 1D convolution with kernel $(h_0,h_1,\dots)$, and the GNN becomes a CNN.
-
 ### Graph Convolutional Network (GCN)
 
 ::: {.figure-panel}
 ![A two-layer GCN for node classification: each layer multiplies the features by the normalized adjacency and a weight matrix, followed by ReLU or softmax [@kipf2017semi].](../../assets/figures/dl4cv/l04-gcn-composite.webp){#fig-gcn fig-alt="Two layers in dashed boxes: the first computes D to the minus one half A D to the minus one half X W zero followed by ReLU, giving H one; the second applies the same propagation with W one followed by softmax, giving H two"}
 :::
 
-The Graph Convolutional Network (GCN) [@kipf2017semi] is one of the most widely used GNNs, thanks to its simplicity and computational efficiency. It keeps only the first-order term of @eq-graph-filter, with self-loops added and a symmetric normalization. A two-layer GCN for node classification computes
+The Graph Convolutional Network (GCN) [@kipf2017semi] is one of the most widely used GNNs, thanks to its simplicity and computational efficiency. Each layer averages every node's features with those of its neighbours, through the normalized adjacency matrix with self-loops, and then applies a learnable linear map and a nonlinearity. A two-layer GCN for node classification computes
 
 $$
 \mathbf{H}^{(1)}=\operatorname{ReLU}\!\big(\tilde{\mathbf{D}}^{-1/2}\tilde{\mathbf{A}}\tilde{\mathbf{D}}^{-1/2}\mathbf{X}\mathbf{W}^{(0)}\big),
@@ -680,7 +648,7 @@ where $\operatorname{Norm}$ is a normalization layer (such as LayerNorm), $\oper
 - The product $\mathbf{Q}\mathbf{K}^\top$ computes inner products between every pair of tokens.
 - $\mathbf{A}_t$ therefore holds the attention coefficients $\alpha_{i,j}=\mathbf{A}_t(i,j)$ between every pair of points.
 - This is a directed, fully connected graph with self-loops: every token attends to every token in both directions, with $\alpha_{i,j}\neq\alpha_{j,i}$ in general, and to itself.
-- The product $\mathbf{A}_t\mathbf{V}$ is then one diffusion step of $\mathbf{V}$ with the shift operator $\mathbf{A}_t$ — the $k=1$ term of @eq-graph-filter, on a graph learned from the data.
+- The product $\mathbf{A}_t\mathbf{V}$ is then one diffusion step of $\mathbf{V}$ with the shift operator $\mathbf{A}_t$: a message-passing step (@eq-mpnn) on a graph learned from the data.
 
 ### Limitations
 
@@ -804,7 +772,7 @@ For a cloud of $n$ points, which of these aggregations of the per-point features
 
 ### Exercise 4 — Graph matrices
 
-For the graph of @fig-adjacency, compute the degree matrix $\mathbf{D}$ and the Laplacian $\mathbf{L}=\mathbf{D}-\mathbf{A}$. For the impulse $\mathbf{x}=[1,0,0,0]^\top$, compute $\mathbf{A}\mathbf{x}$ and $\mathbf{A}^2\mathbf{x}$, and explain which nodes are nonzero after each step.
+For the graph of @fig-adjacency, compute the degree matrix $\mathbf{D}$ and the Laplacian $\mathbf{L}=\mathbf{D}-\mathbf{A}$. Then compute the matrices $\tilde{\mathbf{A}}=\mathbf{A}+\mathbf{I}$ and $\tilde{\mathbf{D}}=\operatorname{diag}(\tilde{\mathbf{A}}\mathbf{1})$ used by a GCN layer. With the node features $\mathbf{X}=[1,0,0,0]^\top$, which nodes have a nonzero entry in $\tilde{\mathbf{A}}\mathbf{X}$, and why?
 
 ### Exercise 5 — Dilated neighbourhoods and attention cost
 

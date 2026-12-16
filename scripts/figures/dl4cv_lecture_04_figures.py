@@ -77,8 +77,6 @@ FILE_FIGURES: dict[str, str] = {
     "beyond-isolated-points": "gnns/Beyond_Isolated_Points_2.pdf",
     "whats-a-graph": "gnns/whats_a_graph.pdf",
     "adjacency-example": "gnns/adjacency_matrix_example.pdf",
-    "graph-convolution": "gnns/sensor_graph_three_step.pdf",
-    "gnn-composite": "gnns/GNN_composite.pdf",
     "gcn-composite": "gnns/GCN_composite.pdf",
     "message-passing": "gnns/message_passing_5.pdf",
     "gnn-outputs": "gnns/what_todo_GNN_5.pdf",
