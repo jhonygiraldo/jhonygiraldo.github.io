@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-17",
+    "title": "Two papers accepted at ICLR 2027",
+    "body": "The papers study validity-preserving hierarchical reinforcement learning for joint routing and switch placement in EDA, and graph-spectral flow matching for multivariate time series anomaly detection.",
+    "url": "publications/"
+  },
+  {
     "date": "2026-12-04",
     "title": "Open postdoctoral position in geometric deep learning",
     "body": "We are recruiting a postdoctoral researcher in geometric and topological deep learning, funded by the ANR JCJC project DeSNAP. The one-year renewable position starts as soon as possible; applications are reviewed on a rolling basis until the position is filled.",

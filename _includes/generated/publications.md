@@ -1,8 +1,27 @@
 ```{=html}
 <div class="publication-tools">
   <label><span class="visually-hidden">Search publications</span><input class="publication-search" type="search" placeholder="Search by title, author, venue, or year" data-publication-search></label>
-  <div class="publication-count" data-publication-count>58 publications</div>
+  <div class="publication-count" data-publication-count>60 publications</div>
 </div>
+<h2 class="publication-year" data-publication-year="2027">2027</h2>
+<article id="gailhard2027validity" class="publication-item" data-publication-item data-year="2027">
+  <div class="publication-venue">ICLR</div>
+  <div>
+    <div class="publication-title">Validity-Preserving Hierarchical RL for Joint Routing and Switch Placement in EDA</div>
+    <div class="publication-authors">Dorian Gailhard, Ugo Lecerf, Enzo Tartaglione, Donatello Conte, Lirida Naviner, and <strong>Jhony H. Giraldo</strong></div>
+    <div class="publication-meta">International Conference on Learning Representations · 2027</div>
+    <div class="publication-links"><a href="https://arxiv.org/abs/2609.39749">arXiv</a></div>
+  </div>
+</article>
+<article id="zhang2027graph" class="publication-item" data-publication-item data-year="2027">
+  <div class="publication-venue">ICLR</div>
+  <div>
+    <div class="publication-title">Graph-Spectral Flow Matching for Multivariate Time Series Anomaly Detection</div>
+    <div class="publication-authors">Zepeng Zhang, <strong>Jhony H. Giraldo</strong>, Wenbin Wang, and Olga Fink</div>
+    <div class="publication-meta">International Conference on Learning Representations · 2027</div>
+    <div class="publication-links"><a href="https://arxiv.org/abs/2609.36765">arXiv</a></div>
+  </div>
+</article>
 <h2 class="publication-year" data-publication-year="2026">2026</h2>
 <article id="vialle2026sparse" class="publication-item" data-publication-item data-year="2026">
   <div class="publication-venue">NeurIPS</div>
