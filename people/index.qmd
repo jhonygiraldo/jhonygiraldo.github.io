@@ -10,4 +10,4 @@ Our work spans geometric deep learning, graph signal processing, computer vision
 
 ## Join the group
 
-Open positions and application guidelines are on the [Join us](/join/index.qmd) page.
+Information on open positions and spontaneous applications is on the [Join us](/join/index.qmd) page.
